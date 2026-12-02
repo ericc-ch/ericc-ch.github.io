@@ -154,19 +154,20 @@ Looking at both lists, I came up with the top 5+2.
 - ko-KR (Korean, bonus)
 
 Why the bonus, you ask?
-Chinese and Japanese don't have spaces between words.
-So [Intl.Segmenter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter) needs some kind of dictionary in order to be able to tell where to break words.
-And this dictionary is shared between Chinese and Japanese, since they share many characters.
-So even if we only have Japanese, we still need that whole dictionary that contains Chinese.
-Adding Chinese is basically free.
+
+We have to talk about `Intl.Segmenter` first. Chinese and Japanese don't have spaces between words.
+So `Intl.Segmenter` needs some kind of dictionary in order to be able to tell where to break words.
+
+This dictionary is shared between Chinese and Japanese, since they share many characters. So even if we only add Japanese, we still need that whole dictionary. Adding Chinese is basically free.
 
 BUT
 
-tinybrowser doesn't actually use ICU4X for Intl.Segmenter yet. So adding Chinese isn't actually free, and everything I've said before doesn't really matter UNTIL I actually add Intl.Segmenter. But I will so don't worry.
+tinybrowser doesn't actually use ICU4X for `Intl.Segmenter` yet. So adding Chinese isn't actually free, and everything I've said before doesn't really matter until I actually implement proper `Intl.Segmenter`. Sorry.
 
 As for Korean, it's just for the vibes.
+
 Why did I skip Russian? I was blind and wasn't looking at the list properly and I just caught it when writing this blog post, so yeah.
-(And Korean is in the list instead of Russian, I'm crying).
+Yet Korean is in the list instead of Russian, I'm crying 😭.
 
 ![ICU locale data size on disk: full ICU4C at 31.6 MiB, Chromium's ICU4C web subset at 10.2 MiB, full ICU4X at 8.0 MiB, and tinybrowser's 7 locales and 2 Intl APIs at 122.5 KiB](./icu_data_size.svg)
 
@@ -177,7 +178,7 @@ Ever heard about it? Cause I sure as hell had never heard of it before working o
 When Rust panics, it can have 2 different behaviors depending on what you pick:
 
 1. Throw everything out the window immediately, print the error message + location, done. This is called `abort`.
-2. Run the unwinding mechanism before quitting by walking back up the panicked call stack (mostly just `Drop`s). This requires extra data about what to run during the unwind process, fittingly called unwind tables. This behavior is called `unwind`.
+2. Run the unwinding mechanism before quitting by walking back up the panicked call stack (mostly just `Drop`). This requires extra data about what to run during the unwind process, fittingly called the unwind tables. This behavior is called `unwind`.
 
 You can probably guess which one is used for tinybrowser.
 Yes, of course it's abort. But it doesn't stop there.
@@ -229,7 +230,7 @@ printf '%s: %s -> %s bytes\n' "$BIN" "$before" "$after"
 So I had my agent look more into it and found out that:
 
 - Rust nightly allows us to build `std` from source so it won't have the table in it.
-- Rust nightly allows us to put `force-unwind-tables=no` inside `[profile.release]` via `profile-rustflags`, which means there's no need for post-link surgery anymore.
+- Rust nightly allows us to put `force-unwind-tables=no` inside `[profile.release]` via `profile-rustflags`, which means there's no need for post-link surgery anymore (as opposed to a single global config affecting both debug and release build).
 
 As you can see, the saner, simpler solution is to just migrate to Rust nightly. Surely this won't have any consequences at all.
 
@@ -303,9 +304,10 @@ fn main() {
 It bloats the compiled binary!!!
 This is called monomorphization.
 
-Usually not really a concern, but here in tinybrowser we're committed to make it as tiny as possible.
+Usually not really a concern, but here in tinybrowser we're committed to produce the smallest binary known to mankind.
 
-I know comparing it with TypeScript isn't fair at all. This is just to give you (me) some ideas on how it actually works.
+And I know comparing it with TypeScript isn't fair at all. This is just to give you (me) some ideas on how it actually works.
+
 Rust does this for a reason: it's faster to have a specialized copy for each type (monomorphize) as opposed to reading a pointer then calling the correct function for the type.
 TypeScript doesn't care about runtime at all since it's all just JavaScript. So the compiler can just strip the generic types and call it a day.
 
@@ -323,8 +325,8 @@ Function::new_native(ctx, |args| get_attribute(args));    // Closure #2
 Function::new_native(ctx, |args| remove_attribute(args)); // Closure #3
 ```
 
-Which, as you can see, is a generic over F.
-And there are tens or hundreds of Web APIs.
+Which, as you can see, is a generic over `F`.
+There are tens or hundreds of Web APIs.
 So yeah, it kinda adds up.
 
 So the solution here, cooked up by me and my agent, is this.
@@ -347,8 +349,6 @@ Function::new_native(ctx, HostCall { dispatch: element::dispatch, operation: Ope
 ```
 
 Every registration now uses the same `HostCall { dispatch, operation }` struct. Which means all of them are the same type: `Function::new_native<HostCall>`.
-
-[graphic showing the size difference before and after]
 
 But that's not the only codegen bloat, folks.
 
@@ -379,7 +379,7 @@ fn install_all() {
 
 But again in tinybrowser we condemn this kind of stuff so BE GONE INLINING.
 
-Second thing, I used `serde_json` for internal IPC, right? This is, again, all typical and ok. But the way serde + serde_json works is, for each serializable type, it generates a serializer and parser. For internal IPC between browser and renderer, this isn't really useful or needed. So I switched to `postcard` instead.
+Second thing, I used `serde_json` for internal IPC. This is, again, all typical and ok. But the way `serde` + `serde_json` works is, for each serializable type, it generates a serializer and parser. For internal IPC between browser and renderer, I don't really need JSON anyway. So I switched to `postcard` instead.
 
 And to make the difference between them clearer, I'm just gonna show you an illustration again.
 
@@ -438,6 +438,8 @@ And all that codegen stuff boils down to:
 
 ![Release binary size at each codegen cut: ~10.73 MiB baseline down to 10.43 MiB after the WebIDL, postcard and inline(never) fixes](./codegen_bloat.svg)
 
+Damn that does almost nothing.
+
 ### And Other Small Stuff
 
 Some other compiler flags which I genuinely cannot remember. But I asked my agent to research and find out about optimal compiler flags. Which I did understand at the time, but I've already forgotten.
@@ -449,7 +451,7 @@ All that adds up to about a 17MB single binary on Linux.
 Which I'm pretty proud of.
 And also achieved without binary packing / compressing / UPX.
 
-Tho yes there is a lot more to trim, size-wise.
+Thare is still a lot more to trim, size wise.
 For example, the lowest hanging fruit I can think of is duplicated dependencies.
 Theoretically I can get rid of all of them by forking everything, e.g. [give an example case].
 But I don't have the time nor the token, so imma stop here.

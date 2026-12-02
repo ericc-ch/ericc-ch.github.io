@@ -168,8 +168,9 @@ Look at: the standalone link and the inline link are the same thing, because the
 
 </details>
 
-Look at: a plain `<details>` gets nothing from the stylesheet. The summary is not muted, the
-triangle is the browser's, and the marker is the only icon on the site.
+Look at: the summary sits one step of ink lighter than body text and firms up on hover. The block
+takes the same bottom margin as a paragraph, so it sits in the rhythm. The triangle is the
+browser's, and it is the only icon on the site.
 
 ## Footnotes
 
@@ -196,9 +197,7 @@ Everything below is visible somewhere above. It is listed here so the next chang
 5. Inline code is `0.875em`; a code block is a fixed `0.875rem`. They are the same size at
    16px and different at 320.
 6. An image is a paragraph, so there is no caption and no figure.
-7. A raw `<details>` takes no block margin at all, because the rhythm only knows the Markdown
-   blocks in its list.
-8. The tags above the title have no vertical padding. This is the first post to use them, so
+7. The tags above the title have no vertical padding. This is the first post to use them, so
    nothing had caught it.
 9. The date above the title is not part of the link, so clicking it does nothing. That is a
    deliberate change: the date used to be inside the link and carried its underline.

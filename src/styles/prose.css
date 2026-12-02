@@ -78,6 +78,11 @@
     height: auto;
   }
 
+  lite-youtube {
+    --lite-youtube-frame-shadow-visible: no;
+    margin-block: 0 1.5em;
+  }
+
   /* Diagrams are inlined, so one copy of their rules reads the page tokens and
      follows the theme. `svg-figures.ts` strips the per-file styles. */
   svg.diagram {

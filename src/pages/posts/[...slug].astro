@@ -47,14 +47,13 @@ const updated = post.data.updatedAt
       </div>
     </header>
 
-    {toc.length >= 4 && <details class="toc">
-      <summary>On this page</summary>
+    {toc.length >= 4 && <nav class="toc" aria-label="On this page">
       <ul>
         {toc.map((heading) => <li class={heading.depth === 3 ? "h3" : undefined}>
           <a href={`#${heading.slug}`}>{heading.text}</a>
         </li>)}
       </ul>
-    </details>}
+    </nav>}
 
     <article class="prose">
       <Content />
@@ -63,6 +62,10 @@ const updated = post.data.updatedAt
     <p id="copy-status" class="sr-only" aria-live="polite"></p>
   </div>
 </Base>
+
+<script>
+  import "@justinribeiro/lite-youtube"
+</script>
 
 <script is:inline>
   const timers = new WeakMap()

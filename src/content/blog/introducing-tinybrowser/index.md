@@ -31,7 +31,7 @@ Also shoutout to:
 
 So many things caused this to happen.
 
-First, I always feel like I'm behind. I look at systems engineers, these guys know how to utilize low-level languages perfectly, they're awesome. I always feel like I'm stuck as a web dev. Even as a web dev, I was never that good. For example what I would consider good are: the core React team, someone at Cloudflare/Vercel, https://x.com/aidenybai.
+First, I always feel like I'm behind. I look at systems engineers, these guys know how to utilize low-level languages perfectly, they're awesome. I always feel like I'm stuck as a web dev. Even as a web dev, I was never that good. For example what I would consider good are: the core React team, someone at Cloudflare/Vercel, etc.
 
 That made me want to learn Rust for so long, yet I always fail. The way I learn stuff usually is I need a concrete and actually useful project to build. Like I said, I'm a web dev. With the web platform, it feels like it can just accomplish 99% of my project ideas. For example, I tried making a set of desktop widgets once with Bun + OpenTUI, which worked. I guess my mistake here is I didn't really push myself enough. I was satisfied with it just working and never looked back. I wasn't determined enough to get every single drop of performance, to have better D-Bus bindings, to have solid integration with my DE.
 
@@ -41,8 +41,7 @@ Then Theo gave a [talk at AI Engineer](https://youtu.be/xUnRQ9vLXxo).
 
 > It sounds stupid, but I'm gonna be real. If your idea doesn't feel stupid, it's cause your idea's not big enough
 
-![Theo Browne speaking at AI Engineer](./theo-aie.png)
-Source: https://www.youtube.com/watch?v=xUnRQ9vLXxo
+<lite-youtube videoid="xUnRQ9vLXxo" videotitle="Theo Browne at AI Engineer" nocookie posterquality="maxresdefault"></lite-youtube>
 
 What used to be a startup can now just be a side project. Some can even be a markdown file.
 

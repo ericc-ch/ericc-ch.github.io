@@ -126,14 +126,17 @@ How to decide? What to pick?
 For which features to pick, I (my agent) took a look at [Chrome Platform Status](https://chromestatus.com/metrics/feature/popularity) and, funnily enough, the [@formatjs polyfills npm download stats](https://www.npmjs.com/search?page=0&q=%40formatjs&sortBy=downloads_monthly).
 Yes, I had my agent research which FormatJS polyfill is the most downloaded (in my head more downloads = more used).
 
-There's no real target or threshold though for features. I just tried to jam as many features as I could and skipped the big ones (looking at you `Intl.Segmenter`). You can see the feature list at [`intl.rs`](https://github.com/tinybrowser-dev/tinybrowser/blob/main/crates/renderer/src/js/intl.rs).
+There's no real target or threshold though for features. I just tried to jam as many features as I could and skipped the big ones (looking at you `Intl.Segmenter`). You can which features I end up picked at [`intl.rs`](https://github.com/tinybrowser-dev/tinybrowser/blob/main/crates/renderer/src/js/intl.rs).
 
-But Erick, that's just a regular Rust code, wdym that's a feature list.
+But Erick, isn't that just a regular Rust code?
+
 YES AND THAT'S WHAT'S GREAT ABOUT ICU4X.
---markers-for-bin BABYYYYY
-the datagen inspects your built binary and only includes features you're actually using.
-wow
-technology
+
+`--markers-for-bin` BABYYYYY.
+
+ICU4X has a tool that inspects your built binary and only includes features you're actually using!
+
+![A cheering man with a "TECNOLOGIA" caption](./ptkfans-technologia.webp)
 
 For languages, we can take a look at
 

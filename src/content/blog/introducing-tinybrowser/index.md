@@ -100,7 +100,7 @@ Basically using QuickJS alone instead of V8/JSC reduces the size by this much:
 
 > ICU is a mature, widely used set of C/C++ and Java libraries providing Unicode and Globalization support for software applications
 
-Basically, the Intl API.
+Basically, the `Intl` API.
 But it's also hella big.
 
 Yes, we can selectively enable features and languages, but the original libicu / ICU4C is monolithic by design.
@@ -123,12 +123,10 @@ Literally the first point is to be small. This is a perfect fit for tinybrowser.
 But still, in order to be actually "tiny" by my arbitrary metric, we have to pick which features and locales to include.
 How to decide? What to pick?
 
-As for the Intl API itself, I (my agent) took a look at [Chrome Platform Status](https://chromestatus.com/metrics/feature/popularity) and, funnily enough, the [npm download stats](https://www.npmjs.com/search?page=0&q=%40formatjs&sortBy=downloads_monthly).
-Yes, I had my AI research which FormatJS polyfill is the most downloaded.
+For which features to pick, I (my agent) took a look at [Chrome Platform Status](https://chromestatus.com/metrics/feature/popularity) and, funnily enough, the [@formatjs polyfills npm download stats](https://www.npmjs.com/search?page=0&q=%40formatjs&sortBy=downloads_monthly).
+Yes, I had my agent research which FormatJS polyfill is the most downloaded (in my head more downloads = more used).
 
-There's no real target tho for features.
-I just tried to jam as many features as I could and skipped the big ones.
-You can see the feature list at [intl.rs].
+There's no real target or threshold though for features. I just tried to jam as many features as I could and skipped the big ones (looking at you `Intl.Segmenter`). You can see the feature list at [`intl.rs`](https://github.com/tinybrowser-dev/tinybrowser/blob/main/crates/renderer/src/js/intl.rs).
 
 But Erick, that's just a regular Rust code, wdym that's a feature list.
 YES AND THAT'S WHAT'S GREAT ABOUT ICU4X.

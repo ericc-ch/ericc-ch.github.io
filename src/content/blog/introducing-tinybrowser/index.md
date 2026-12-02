@@ -453,7 +453,7 @@ And also achieved without binary packing / compressing / UPX.
 
 Thare is still a lot more to trim, size wise.
 For example, the lowest hanging fruit I can think of is duplicated dependencies.
-Theoretically I can get rid of all of them by forking everything, e.g. [give an example case].
+Theoretically I can get rid of all of them by forking everything. For example, `webdriver` is still on `base64` 0.22 while `cdp` and `net` are on 0.23, so both copies end up in the binary.
 But I don't have the time nor the token, so imma stop here.
 For now.
 

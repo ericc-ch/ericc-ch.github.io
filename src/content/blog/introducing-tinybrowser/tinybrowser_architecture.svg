@@ -3,8 +3,6 @@
   <desc id="d">Sequence diagram showing a CDP or WebDriver client sending Page.navigate and Page.captureScreenshot to the Browser process, which fetches HTML/cookies/CSP, spawns a site-locked sandboxed Renderer child over Postcard IPC, runs Blitz and QuickJS, and returns PNG bytes.</desc>
 
   <!-- Frame -->
-  <rect x="0.5" y="0.5" width="879" height="573" class="frame" />
-
   <!-- Lifelines -->
   <line x1="138" y1="80" x2="138" y2="528" class="lifeline" />
   <line x1="346" y1="80" x2="346" y2="528" class="lifeline" />

@@ -2,8 +2,6 @@
   <title id="t">Release binary size: unwind vs. stable abort vs. nightly</title>
   <desc id="d">tinybrowser release binary size at commits 305e79cc, ea114203, fe728531 on an earlier dynamically-linked Linux build: 13.59 MiB with panic=unwind, 12.19 MiB on stable panic=abort, 10.61 MiB on nightly build-std with force-unwind-tables=no, and 9.79 MiB with immediate-abort.</desc>
 
-  <rect x="0.5" y="0.5" width="799" height="343" class="box" />
-
   <text x="28" y="38" class="sans title">Release binary size: unwind vs. stable abort vs. nightly</text>
 
   <!-- Row 1: 13.59 MiB (100%) -->

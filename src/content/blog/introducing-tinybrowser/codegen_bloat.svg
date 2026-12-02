@@ -2,8 +2,6 @@
   <title id="t">Release binary size: codegen bloat cuts</title>
   <desc id="d">Release binary size at commits c5883ac2, d9b58a9c, 8aad43f8 on an earlier dynamically-linked Linux build: ~10.73 MiB baseline, 10.61 MiB after WebIDL conversion funnels, 10.47 MiB after postcard IPC, 10.43 MiB after #[inline(never)] installer (-293 KiB total).</desc>
 
-  <rect x="0.5" y="0.5" width="799" height="343" class="box" />
-
   <text x="28" y="38" class="sans title">Release binary size: codegen bloat cuts</text>
 
   <!-- Row 1: ~10.73 MiB (100% = 334 px) -->

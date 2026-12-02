@@ -28,14 +28,16 @@ function scopeIds(markup: string, prefix: string): string {
     .replace(/\burl\(#([^)]+)\)/g, (_match, id: string) => `url(#${prefix}-${id})`)
 }
 
-/** Drop the per-file styles, then let the root svg scale to the column. */
+/** Drop the per-file styles, then keep the authored width for the page to size it. */
 function prepare(markup: string): string {
   return markup
     .replace(/<\?xml[\s\S]*?\?>/, "")
     .replace(/<style>[\s\S]*?<\/style>\s*/, "")
     .replace(/<svg\b([^>]*)>/, (_match, attributes: string) => {
+      const width = /\bwidth="(\d+)"/.exec(attributes)?.[1]
       const scaled = attributes.replace(/\s+(?:width|height)="[^"]*"/g, "")
-      return `<svg${scaled} class="diagram">`
+      const style = width ? ` style="--diagram-width:${width}px"` : ""
+      return `<svg${scaled} class="diagram"${style}>`
     })
 }
 

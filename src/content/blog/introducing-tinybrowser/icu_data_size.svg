@@ -2,8 +2,6 @@
   <title id="t">ICU locale data size (measured on disk)</title>
   <desc id="d">Measured ICU locale data sizes: ICU4C 78.2 full 31.6 MiB, Chromium/V8 icudtl.dat 10.2 MiB, ICU4X 2.4 full.postcard 8.0 MiB (~4x smaller at full scope), tinybrowser ICU4X 122.5 KiB (heavily sliced to 7 locales and 2 Intl APIs).</desc>
 
-  <rect x="0.5" y="0.5" width="799" height="343" class="box" />
-
   <text x="28" y="38" class="sans title">ICU locale data size (measured on disk)</text>
 
   <!-- Row 1: ICU4C 78.2 full (31.58 MiB = 336 px) -->

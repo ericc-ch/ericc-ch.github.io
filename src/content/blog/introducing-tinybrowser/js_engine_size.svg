@@ -2,8 +2,6 @@
   <title id="t">Stripped Linux x86_64 binary size (measured)</title>
   <desc id="d">Measured stripped Linux x86_64 release binaries: SpiderMonkey js 44.1 MiB (incl. ICU), JavaScriptCore libjavascriptcoregtk 37.5 MiB (excl. ICU), V8 d8 31.9 MiB (excl. icudtl.dat), tinybrowser v0.0.7 whole static browser 18.2 MiB, QuickJS-ng qjs 1.7 MiB.</desc>
 
-  <rect x="0.5" y="0.5" width="799" height="383" class="box" />
-
   <text x="28" y="38" class="sans title">Stripped Linux x86_64 binary size (measured)</text>
 
   <!-- Row 1: SpiderMonkey 44.05 MiB (100% = 364 px) -->

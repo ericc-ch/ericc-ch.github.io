@@ -85,10 +85,15 @@
 
   /* Diagrams are inlined, so one copy of their rules reads the page tokens and
      follows the theme. `svg-figures.ts` strips the per-file styles. */
+  /* Diagrams render at their authored width, breaking out of the text measure,
+     so their labels stay the size they were drawn at. */
   svg.diagram {
+    --diagram-fit: min(var(--diagram-width, 880px), calc(100vw - 2 * var(--gutter)));
     display: block;
-    width: 100%;
+    width: var(--diagram-fit);
+    max-width: none;
     height: auto;
+    margin-inline: calc((100% - var(--diagram-fit)) / 2);
   }
 
   svg.diagram .sans {
@@ -97,12 +102,6 @@
 
   svg.diagram .mono {
     font-family: var(--font-mono);
-  }
-
-  svg.diagram .box {
-    fill: var(--bg-1);
-    stroke: var(--fg-2);
-    stroke-width: 1;
   }
 
   svg.diagram .track {
@@ -127,12 +126,6 @@
   svg.diagram .bar-reverted {
     fill: var(--fg-2);
     stroke: var(--fg-1);
-    stroke-width: 1;
-  }
-
-  svg.diagram .frame {
-    fill: var(--bg-0);
-    stroke: var(--fg-2);
     stroke-width: 1;
   }
 

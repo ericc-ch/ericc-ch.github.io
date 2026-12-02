@@ -6,7 +6,7 @@ tags: ["browser", "rust", "ai"]
 published: false
 ---
 
-I built tinybrowser. It's a pretty tiny browser. As of this writing, it's around 19 megabytes (Linux), which to me is pretty tiny.
+I built tinybrowser. It's a pretty tiny browser. As of this writing, it's around 19 megabytes (Linux), which to me is pretty tiny. [Try it in your browser](https://tinybrowser.ericc.ch/demo).
 
 <details>
 <summary>Credits (tinybrowser wouldn't exist without them)</summary>

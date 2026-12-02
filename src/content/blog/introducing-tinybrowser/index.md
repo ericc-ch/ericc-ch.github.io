@@ -1,0 +1,480 @@
+---
+title: "Introducing tinybrowser"
+description: "Introducing tinybrowser! It's a pretty tiny browser."
+createdAt: "2026-11-30"
+tags: ["browser", "rust", "ai"]
+published: false
+---
+
+I built tinybrowser. It's a pretty tiny browser. As of this writing, it's 17 megabytes, which to me is pretty tiny.
+
+<details>
+<summary>Credits (tinybrowser wouldn't exist without them)</summary>
+
+Firefox, Chromium, WebKit: All mature, open-source browser engines. I heavily referenced so many code, architectural decisions, even had them as the WPT pass goal. To some extent maybe you can even say this is sort of a slopfork.
+
+Servo, Blitz, QuickJS: The major components that I use to build tinybrowser. What I did is more or less just gluing them together.
+
+Kitesurf, Obscura: The Kitesurf launch blog inspired me to try to make my own browser. Obscura showed me that it's definitely possible for an individual to do it (I assume whoever made it is an individual), and heck, tinybrowser originally was a fork of Obscura (yes originally, not anymore).
+
+And so many other dependencies, references, and resources that I'll try to list as best as I can in [`CREDITS.md`](https://github.com/tinybrowser-dev/tinybrowser/blob/main/CREDITS.md)
+
+Also shoutout to:
+
+- My girlfriend who's keeping me sane during these crazy times
+- https://x.com/nickwm for blessing me with Cursor credits earlier this year in Cursor Cafe Jakarta
+- Anomaly team for rebase.tv, they basically gave me free OpenCode Go for months
+
+</details>
+
+## The Motivation
+
+So many things caused this to happen.
+
+First, I always feel like I'm behind. I look at systems engineers, these guys know how to utilize low-level languages perfectly, they're awesome. I always feel like I'm stuck as a web dev. Even as a web dev, I was never that good. For example what I would consider good are: the core React team, someone at Cloudflare/Vercel, https://x.com/aidenybai.
+
+That made me want to learn Rust for so long, yet I always fail. The way I learn stuff usually is I need a concrete and actually useful project to build. Like I said I'm a web dev, with the web platform it feels like it can just accomplish 99% of my project ideas. For example, I tried making a set of desktop widgets once with Bun + OpenTUI, which worked. I guess my mistake here is I didn't really push myself enough. I was satisfied with it just working and never looked back. I wasn't determined enough to get every single drop of performance, to have better D-Bus binding, to have solid integration with my DE.
+
+Then Theo gave a [talk at AI Engineer](https://youtu.be/xUnRQ9vLXxo).
+
+> You're not going to see the benefits going forward if you're not pushing the model further. You're not pushing yourself further with what you're building.
+
+> It sounds stupid, but I'm gonna be real. If your idea doesn't feel stupid, it's cause your idea's not big enough
+
+![Theo Browne speaking at AI Engineer](./theo-aie.png)
+Source: https://www.youtube.com/watch?v=xUnRQ9vLXxo
+
+What used to be a startup can now just be a side project. Some can even be a markdown file.
+
+And lastly, I also tried out Hermes at the time, on the free OCI tier box. My setup used Camoufox and I can say that 1 vCPU, 1 GB RAM box was begging for its life. And actual lastly lastly, I also tried using Termux + Pi on my phone. This setup sucked even more because what browser am I supposed to use inside of Termux.
+
+And then Kitesurf was announced, I discovered Obscura and then etc etc then of course the only logical step was to make my own browser.
+
+## How I made it
+
+First, let me make myself clear again: I completely suck ass at Rust, let alone browser engineering.
+
+In my head, what I was gonna do was just:
+
+- Fork Obscura
+- Understand how it works
+- Tell OpenCode to make it faster and smaller and make it run on my phone
+
+And it didn't work at all
+I tried having OpenCode explain Obscura codebase and my brain can't handle it
+Smarter AI didn't really make my slow brain learn faster
+
+[image](./tinybrowser_architecture.svg)
+[some graphic or whatever showing current architecture and codebase design of tinybrowser]
+
+Like I don't know why the crates are laid out like this, I don't know how the verification loop is set up, I don't know the architecture, etc
+Which sounds like I can just ask my agent these questions, and I did. But my brain wasn't brain-ing for some reason
+I mean, I don't even know how Rust works. Learning Rust + learning browser engineering + understanding existing codebase is just too much for my brain at once
+So I say fuck it let's just learn how to drive agents in a codebase, from scratch, that I won't have 100% understanding of (again Theo reference), but at least I grow with it, that way I at least have some sense of what where why things are
+
+Fortunately people have already made other better browsers. And browsers are one of the most used pieces of software on planet Earth, probably (I don't have any numbers). You know what that means? Browsers have a shitload of tests! And you know what's the most important stuff for agentic development™? Verification loop! In other words, tests!!!
+
+[this should be WPT FYI image]
+FYI you can see tinybrowser WPT results in tinybrowser website
+
+There's this thing called WPT (Web Platform Tests) literally a complete browser engine test suite.
+
+- WPT, tests the whole browser engine
+- Test262, tests JS engine conformance
+
+That's it actually
+
+But also other protocols that I want to implement also have test suites. CDP, WebDriver, Playwright. They all have test suites. Theoretically, if you give the agent the test suites, it can just hill-climb all the way there.
+
+## But How Can It Be So Tiny?
+
+You wanna see some engineering tricks?
+Unfortunately there's not that many tricks here.
+Because most of the tricks are done by none other than https://bellard.org/.
+
+It's QuickJS!
+
+Basically using QuickJS alone instead of V8/JSC reduces the size by [idk how much]
+
+[graphic showing compiled V8 / JSC / QuickJS]
+
+### ICU
+
+> ICU is a mature, widely used set of C/C++ and Java libraries providing Unicode and Globalization support for software applications
+
+Basically Intl API
+But it's also hella big
+
+Yes we can selectively enable features and language but the original libicu / ICU4C is monolithic by design
+
+of course I had AI to research this and it found ICU4X
+the newer Rust rewrite! and it's more modular by design, at least that's my understanding
+and they also have way better datagen tool
+
+I mean if you look at their GitHub readme
+
+> The design goals of ICU4X are:
+>
+> - Small and modular code
+> - Pluggable locale data
+> - Availability and ease of use in multiple programming languages
+> - Written by internationalization experts to encourage best practices
+
+Literally first point is to be small, this is a perfect fit for tinybrowser
+
+[graphic of simple comparison ICU4C vs ICU4X compiled, all features, all languages]
+
+But still, in order to be actually "tiny" by my arbitrary metric, we have to pick which features and locales to include
+How to decide? What to pick?
+
+As for the Intl API itself, I (my agent) took a look at
+
+https://chromestatus.com/metrics/feature/popularity
+and funnily enough
+https://www.npmjs.com/search?page=0&q=%40formatjs&sortBy=downloads_monthly
+yes I had my AI research which FormatJS polyfill is the most downloaded
+
+there's no real target tho for features
+I just tried to jam as much features as I can and skipped the big ones
+You can see the feature list at [intl.rs]
+
+But Erick that's just a regular Rust code, wdym that's a feature list
+YES AND THAT'S WHAT'S GREAT ABOUT ICU4X
+--markers-for-bin BABYYYYY
+the datagen inspects your built binary and only include features you're actually using
+wow
+technology
+
+For languages we can take a look at
+
+https://w3techs.com/technologies/overview/content_language
+https://commoncrawl.github.io/cc-crawl-statistics/plots/languages
+
+Looking at both list, I come up with the top 5+2
+
+- en-US (English US)
+- es-ES (Spanish)
+- de-DE (German)
+- ja-JP (Japanese)
+- fr-FR (French)
+- zh-CN (Chinese, bonus)
+- ko-KR (Korean, bonus)
+
+Why the bonus you ask?
+Chinese and Japanese don't have spaces between words
+So [Intl.Segmenter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter) needs some kind of dictionary in order to be able to tell where break words
+And this dictionary is shared between Chinese and Japanese, since they share many characters
+So even if we only have Japanese, we still need that whole dictionary that contains Chinese
+Adding Chinese is basically free
+
+BUT
+
+tinybrowser doesn't actually use ICU4X for Intl.Segmenter yet. So adding Chinese isn't actually free, and everything I've said before doesn't really matter UNTIL I actually add Intl.Segmenter. But I will so don't worry.
+
+As for Korean it's just for the vibes
+Why did I skip Russian? I was blind and wasn't looking at the list properly and I just caught it when writing this blog post so yeah
+(And Korean is in the list instead of Russian I'm crying)
+
+[final comparison, ICU4C vs ICU4X w select features and language]
+
+### Unwind Tables
+
+Ever heard about it? Cause I sure as hell had never heard of it before working on tinybrowser.
+
+When Rust panics, it can have 2 different behaviors depending on what you pick:
+
+1. Throw everything out the window immediately, print the error message + location, done. This is called `abort`.
+2. Run the unwinding mechanism before quitting by walking back up the panicked call stack (mostly just `Drop`s). This requires extra data about what to run during the unwind process, fittingly called unwind tables. This behavior is called `unwind`.
+
+You can probably guess which one is used for tinybrowser.
+Yes of course it's abort. But it doesn't stop there.
+
+- QuickJS isn't compiled by rustc, so it still emits its own tables.
+- `rustc` emits the unwind table even though we are using abort
+- Prebuilt `std` also contains the table
+
+For QuickJS, the solution is pretty straightforward. We just have to tweak the C compiler flags.
+
+As for the other two, the first approach I tried was to strip the unwind tables from the release binary using `objcopy`
+But this just adds complexity to the release workflow and my agent wrote the whole script.
+I have no idea how it works at all.
+
+```bash
+#!/usr/bin/env bash
+# not gonna lie this seemed way more complex back then
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+
+cargo build --release --bin tinybrowser
+BIN="$(tools/binary-path --release)"
+
+sections=()
+if readelf -S --wide "$BIN" | grep -qw "\.eh_frame_hdr"; then
+  sections+=(--remove-section=.eh_frame_hdr)
+fi
+if readelf -S --wide "$BIN" | grep -qw "\.eh_frame"; then
+  sections+=(--remove-section=.eh_frame)
+fi
+
+before=$(stat -c%s "$BIN")
+if ((${#sections[@]} == 0)); then
+  printf '%s: %s bytes (nothing to remove)\n' "$BIN" "$before"
+  exit 0
+fi
+
+tmp="$BIN.release.$$"
+trap 'rm -f "$tmp"' EXIT
+cp -p "$BIN" "$tmp"
+objcopy "${sections[@]}" "$tmp"
+"$tmp" --version >/dev/null
+mv -f "$tmp" "$BIN"
+after=$(stat -c%s "$BIN")
+printf '%s: %s -> %s bytes\n' "$BIN" "$before" "$after"
+```
+
+So I had my agent look more into it and found out that:
+
+- Rust nightly allows us to build `std` from source so it won't have the table in it.
+- Rust nightly allows us to put `force-unwind-tables=no` inside `[profile.release]` via `profile-rustflags`, which means there's no need for post-link surgery anymore.
+
+As you can see, the saner, simpler solution is to just migrate to Rust nightly. Surely this won't have any consequences at all.
+
+![Release binary size, from panic = "unwind" at 13.59 MiB down to 9.79 MiB with nightly build-std and immediate-abort](./unwind_binary_size.svg)
+
+### Codegen Bloat
+
+Do you like generics? I sure do
+I like TypeScript generics yeah they're great
+but what about Rust?
+
+let's say you write this TypeScript
+
+```typescript
+function identity<T>(x: T): T {
+  return x;
+}
+
+identity(123);
+identity("hello");
+identity(true);
+```
+
+you compile it to JS and it'll look like this
+
+```javascript
+function identity(x) {
+  return x;
+}
+
+identity(123);
+identity("hello");
+identity(true);
+```
+
+Nothing's weird right? a single function compiled into a single function
+But now if I write something similar in Rust
+
+```rust
+fn identity<T>(x: T) -> T {
+    x
+}
+
+fn main() {
+    identity(123_i32);
+    identity("hello");
+    identity(true);
+}
+```
+
+and now compile it
+
+```rust
+fn identity_i32(x: i32) -> i32 {
+    x
+}
+fn identity_str(x: &str) -> &str {
+    x
+}
+fn identity_bool(x: bool) -> bool {
+    x
+}
+
+fn main() {
+    identity_i32(123);
+    identity_str("hello");
+    identity_bool(true);
+}
+```
+
+It bloats the compiled binary!!!
+This is called monomorphization.
+
+Usually not really a concern but here in tinybrowser we're committed to make it as tiny as possible.
+
+I know comparing it with TypeScript isn't fair at all, this is just to give you (me) some ideas how it actually works.
+Rust does this for a reason: it's faster to have a specialized copy for each type (monomorphize) as opposed to reading a pointer then call the correct function for the type.
+TypeScript doesn't care about runtime at all since it's all just JavaScript. So the compiler can just strip the generic types and call it a day.
+
+Why does this matter?
+
+Registering a method using `rquickjs` looks something like this
+
+```rust
+// Simplified signature in rquickjs:
+pub fn new_native<F: NativeFunc>(ctx: Ctx, f: F) -> Result<Function>
+
+// Registering methods with closures = a brand-new type `F` every time:
+Function::new_native(ctx, |args| set_attribute(args));    // Closure #1
+Function::new_native(ctx, |args| get_attribute(args));    // Closure #2
+Function::new_native(ctx, |args| remove_attribute(args)); // Closure #3
+```
+
+Which as you can see, it's a generic over F.
+And there are tens of hundreds of Web APIs.
+So yeah, it kinda adds up.
+
+So the solution here, cooked up by me and my agent, is this
+
+```rust
+struct HostCall {
+    dispatch: fn(Operation, &Params) -> Result<Value>,
+    operation: Operation, // just an index: 0, 1, 2, 3...
+}
+
+impl NativeFunc for HostCall {
+    fn call(&self, params: Params) -> Result<Value> {
+        (self.dispatch)(self.operation, &params)
+    }
+}
+
+// Now EVERY DOM method registers the exact same Rust type (simplified):
+Function::new_native(ctx, HostCall { dispatch: element::dispatch, operation: Operation(0) });
+Function::new_native(ctx, HostCall { dispatch: element::dispatch, operation: Operation(1) });
+```
+
+Every registration now uses the same `HostCall { dispatch, operation }` struct. Which means all of them are the same type: `Function::new_native<HostCall>`.
+
+[graphic showing the size difference before and after]
+
+But that's not the only codegen bloat folks
+
+There are 2 other smaller things that I did to further reduce the size related to codegen
+
+First is `#[inline(never)]`. The compiler loves inlining function, which in general makes a program runs faster (less indirection).
+
+```rust
+// What you write:
+fn install_interface(name: &str, members: &[Member]) {
+    // ...6 lines of prototype setup (~590 bytes compiled)...
+}
+
+fn install_all() {
+    install_interface("Element", ELEMENT_MEMBERS);
+    install_interface("Document", DOCUMENT_MEMBERS);
+    install_interface("HTMLInputElement", INPUT_MEMBERS);
+}
+
+// What LLVM compiles it into when it inlines:
+fn install_all() {
+    // ...full 590 bytes copy-pasted for Element...
+    // ...full 590 bytes copy-pasted for Document...
+    // ...full 590 bytes copy-pasted for HTMLInputElement...
+    // (repeated 90 times = 183 KiB!)
+}
+```
+
+But again in tinybrowser we condemn this kind of stuff so BE GONE INLINING.
+
+Second thing, I used `serde_json` for internal IPC right. This is usually, again all typical and ok. But the way serde + serde_json works is for each serializable type, it generates a serializer and parser. For internal IPC between browser and renderer, this isn't really useful or needed. So I switched to `postcard` instead.
+
+And to make the difference between them clearer, I'm just gonna show you an illustration again.
+
+Say we have this original code:
+
+```rust
+#[derive(Deserialize)]
+enum Command {
+    Navigate { url: String, reload: bool },
+    Close,
+}
+```
+
+Using `serde_json` it (roughly, for illustrative purpose) compiles down to this:
+
+```rust
+fn deserialize_command_json(bytes: &[u8]) -> Result<Command> {
+    let (mut url, mut reload) = (None, None);
+    while let Some(key) = next_json_key(bytes)? {
+        match key {
+            "url" => {
+                if url.is_some() { return Err("duplicate field `url`"); }
+                url = Some(parse_and_unescape_json_string(bytes)?);
+            }
+            "reload" => {
+                if reload.is_some() { return Err("duplicate field `reload`"); }
+                reload = Some(parse_json_bool(bytes)?);
+            }
+            _ => skip_unknown_json_value(bytes)?,
+        }
+    }
+    Ok(Command::Navigate {
+        url: url.ok_or("missing field `url`")?,
+        reload: reload.ok_or("missing field `reload`")?,
+    })
+}
+```
+
+Meanwhile using `postcard`:
+
+```rust
+fn deserialize_command_postcard(bytes: &[u8]) -> Result<Command> {
+    match read_varint(bytes)? {
+        0 => {
+            let url = read_len_prefixed_utf8(bytes)?;
+            let reload = read_bool_byte(bytes)?;
+            Ok(Command::Navigate { url, reload })
+        }
+        1 => Ok(Command::Close),
+        _ => Err("invalid variant"),
+    }
+}
+```
+
+And all those codegen stuff results down to:
+
+[some graphic before after those fixes]
+
+### And Other Small Stuff
+
+Some other compiler flags which I genuinely cannot remember. But I asked my agent to research and find out about optimal compiler flags. Which I did understand it at the time, but I've already forgotten.
+
+Also I (my agent) wrote a tiny Skia backend for `anyrender` (rendering engine used by Blitz)
+But then Blitz upstream also added the same thing along the way so I nuked mine.
+
+All that adds up to about ~17MB single binary on Linux.
+Which I'm pretty proud of.
+And also achieved without binary packing / compressing / UPX.
+
+Tho yes there are a lot more to be trimmed size wise
+For example the lowest hanging fruit I can think of is duplicated dependencies
+Theoretically I can get rid of all of them by forking everything, eg [give an example case]
+But I don't have the time nor the token so imma stop here
+For now
+
+## WEE WOO EXPERIMENTAL WARNING
+
+tinybrowser is very much still experimental. I'm still learning about browser development and Rust in general, so this is not meant to be used in production just yet.
+
+- No JIT (JavaScript runs on QuickJS)
+- Headless one-shot rendering only
+- No Service Workers and other Web APIs that I haven't even checked yet
+- No out of process iframe (OOPIF) isolation yet
+- OS sandboxing is theoretically there (Landlock + seccomp-BPF on Linux, Seatbelt on macOS, Job Object + Low Integrity + process mitigations on Windows), but tinybrowser only has 1 user as of now so it's not battle tested.
+
+## Closing
+
+If you want to try it out, you can check out the [WASM demo](https://tinybrowser.ericc.ch/demo) or tell your agent to install it, point it to https://tinybrowser.ericc.ch/ and it'll figure out the rest. If you find any issues (you will), please file them on GitHub and I'll get it fixed.
+
+Thanks for reading!
+Know that I appreciate it because I suck at writing and you manage to survive til the end of the post :)

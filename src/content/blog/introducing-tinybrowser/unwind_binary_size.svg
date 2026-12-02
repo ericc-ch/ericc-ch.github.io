@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 344" width="800" height="344" role="img" aria-labelledby="t d">
+  <title id="t">Release binary size: unwind vs. stable abort vs. nightly</title>
+  <desc id="d">tinybrowser release binary size at commits 305e79cc, ea114203, fe728531 on an earlier dynamically-linked Linux build: 13.59 MiB with panic=unwind, 12.19 MiB on stable panic=abort, 10.61 MiB on nightly build-std with force-unwind-tables=no, and 9.79 MiB with immediate-abort.</desc>
+
+  <style>
+    .box { fill: var(--bg-1, #f2f2f2); stroke: var(--fg-2, #cfcfcf); stroke-width: 1; }
+    .track { fill: var(--bg-2, #e8e8e8); }
+    .bar-muted { fill: var(--fg-1, #575757); }
+    .bar-ink { fill: var(--fg-0, #111111); }
+    .bar-reverted { fill: var(--fg-2, #cfcfcf); stroke: var(--fg-1, #575757); stroke-width: 1; }
+    .sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .title { font-size: 15.5px; font-weight: 700; fill: var(--fg-0, #111111); }
+    .label { font-size: 13px; font-weight: 500; fill: var(--fg-0, #111111); }
+    .sublabel { font-size: 10.5px; fill: var(--fg-1, #575757); }
+    .val { font-size: 13px; font-weight: 600; fill: var(--fg-0, #111111); }
+    .delta { font-size: 11px; fill: var(--fg-1, #575757); }
+    .foot { font-size: 9.5px; fill: var(--fg-1, #575757); }
+    @media (prefers-color-scheme: dark) {
+      .box { fill: var(--bg-1, #1a1a1a); stroke: var(--fg-2, #333333); }
+      .track { fill: var(--bg-2, #242424); }
+      .bar-muted { fill: var(--fg-1, #a3a3a3); }
+      .bar-ink { fill: var(--fg-0, #ededed); }
+      .bar-reverted { fill: var(--fg-2, #333333); stroke: var(--fg-1, #a3a3a3); }
+      .title, .label, .val { fill: var(--fg-0, #ededed); }
+      .sublabel, .delta, .foot { fill: var(--fg-1, #a3a3a3); }
+    }
+  </style>
+
+  <rect x="0.5" y="0.5" width="799" height="343" class="box" />
+
+  <text x="28" y="38" class="sans title">Release binary size: unwind vs. stable abort vs. nightly</text>
+
+  <!-- Row 1: 13.59 MiB (100%) -->
+  <text x="28" y="80" class="sans label">panic = "unwind"</text>
+  <text x="28" y="96" class="mono sublabel">full stack unwinding + .eh_frame</text>
+  <rect x="280" y="72" width="342" height="22" class="track" />
+  <rect x="280" y="72" width="342" height="22" class="bar-muted" />
+  <text x="772" y="80" text-anchor="end" class="mono val">13.59 MiB</text>
+  <text x="772" y="96" text-anchor="end" class="mono delta">baseline</text>
+
+  <!-- Row 2: 12.19 MiB (89.7%) -->
+  <text x="28" y="138" class="sans label">Stable + panic = "abort"</text>
+  <text x="28" y="154" class="mono sublabel">prebuilt std, .eh_frame still emitted</text>
+  <rect x="280" y="130" width="342" height="22" class="track" />
+  <rect x="280" y="130" width="306.8" height="22" class="bar-muted" />
+  <text x="772" y="138" text-anchor="end" class="mono val">12.19 MiB</text>
+  <text x="772" y="154" text-anchor="end" class="mono delta">-1.40 MiB (-10%)</text>
+
+  <!-- Row 3: 10.61 MiB (78.1%) -->
+  <text x="28" y="196" class="sans label">Nightly + build-std (shipped)</text>
+  <text x="28" y="212" class="mono sublabel">abort + force-unwind-tables=no</text>
+  <rect x="280" y="188" width="342" height="22" class="track" />
+  <rect x="280" y="188" width="267.0" height="22" class="bar-ink" />
+  <text x="772" y="196" text-anchor="end" class="mono val">10.61 MiB</text>
+  <text x="772" y="212" text-anchor="end" class="mono delta">-2.98 MiB (-22%)</text>
+
+  <!-- Row 4: 9.79 MiB (72.0%) -->
+  <text x="28" y="254" class="sans label">Nightly + immediate-abort</text>
+  <text x="28" y="270" class="mono sublabel">reverted (no crash logs)</text>
+  <rect x="280" y="246" width="342" height="22" class="track" />
+  <rect x="280" y="246" width="246.4" height="22" class="bar-reverted" />
+  <text x="772" y="254" text-anchor="end" class="mono val">9.79 MiB</text>
+  <text x="772" y="270" text-anchor="end" class="mono delta">-3.80 MiB (-28%)</text>
+
+  <text x="28" y="324" class="sans foot">Measured at commits 305e79cc, ea114203, fe728531 on an earlier dynamically-linked Linux build (before static musl + vendored OpenSSL).</text>
+</svg>

@@ -57,8 +57,8 @@ function fonts() {
 /**
  * Renders the 1200x630 social card for one page.
  *
- * The card is the site's type on paper: the name top-left, the page title in the
- * lower half, and the date bottom-left when the page has one. It uses the light
+ * The card is the site's type on paper: the name top-left, the page title centred
+ * vertically, and the date bottom-left when the page has one. It uses the light
  * palette only, because social previews have no colour scheme.
  *
  * @param card Title, optional kicker above it, optional subtitle, optional mono date.
@@ -100,9 +100,11 @@ export async function renderOgImage(card: OgCard): Promise<Uint8Array> {
           position: "absolute",
           left: `${PADDING}px`,
           right: `${PADDING}px`,
-          bottom: "140px",
+          top: 0,
+          bottom: 0,
           display: "flex",
           flexDirection: "column",
+          justifyContent: "center",
         }}
       >
         <div

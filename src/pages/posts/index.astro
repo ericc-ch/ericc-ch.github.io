@@ -6,7 +6,12 @@ import { formatDate } from "@lib/utils"
 const posts = await getPublishedPosts()
 ---
 
-<Base title="Posts" ogImage="/og/posts.png" titleSuffix>
+<Base
+  title="Posts"
+  description="My blog posts, sometimes personal sometimes professional"
+  ogImage="/og/posts.png"
+  titleSuffix
+>
   <div class="wrap">
     <h1>Posts</h1>
 

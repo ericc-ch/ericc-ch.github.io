@@ -3,7 +3,7 @@ title: "Introducing tinybrowser"
 description: "Introducing tinybrowser! It's a pretty tiny browser."
 createdAt: "2026-11-30"
 tags: ["browser", "rust", "ai"]
-published: false
+published: true
 ---
 
 I built tinybrowser. It's a pretty tiny browser. As of this writing, it's around 19 megabytes (Linux), which to me is pretty tiny. [Try it in your browser](https://tinybrowser.ericc.ch/demo).

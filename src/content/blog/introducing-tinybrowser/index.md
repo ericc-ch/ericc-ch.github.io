@@ -105,9 +105,9 @@ But it's also hella big.
 
 Yes, we can selectively enable features and languages, but the original libicu / ICU4C is monolithic by design.
 
-Of course, I had AI to research this, and it found ICU4X.
-The newer Rust rewrite! And it's more modular by design, at least that's my understanding.
-And they also have way better datagen tool.
+Of course, I had my agent to research more about this, and it found ICU4X, The newer Rust rewrite! It's more modular by design, at least that's my understanding.
+
+Yes even on the original `libicu` you can pick and choose features and language, but in ICU4X for example, you can also have it deduplicate code (which makes it smaller).
 
 I mean, if you look at their GitHub readme
 
@@ -120,16 +120,10 @@ I mean, if you look at their GitHub readme
 
 Literally the first point is to be small. This is a perfect fit for tinybrowser.
 
-[graphic of simple comparison ICU4C vs ICU4X compiled, all features, all languages]
-
 But still, in order to be actually "tiny" by my arbitrary metric, we have to pick which features and locales to include.
 How to decide? What to pick?
 
-As for the Intl API itself, I (my agent) took a look at
-
-https://chromestatus.com/metrics/feature/popularity
-And, funnily enough,
-https://www.npmjs.com/search?page=0&q=%40formatjs&sortBy=downloads_monthly
+As for the Intl API itself, I (my agent) took a look at [Chrome Platform Status](https://chromestatus.com/metrics/feature/popularity) and, funnily enough, the [npm download stats](https://www.npmjs.com/search?page=0&q=%40formatjs&sortBy=downloads_monthly).
 Yes, I had my AI research which FormatJS polyfill is the most downloaded.
 
 There's no real target tho for features.

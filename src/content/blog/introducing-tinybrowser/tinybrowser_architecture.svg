@@ -2,40 +2,6 @@
   <title id="t">tinybrowser request &amp; screenshot flow</title>
   <desc id="d">Sequence diagram showing a CDP or WebDriver client sending Page.navigate and Page.captureScreenshot to the Browser process, which fetches HTML/cookies/CSP, spawns a site-locked sandboxed Renderer child over Postcard IPC, runs Blitz and QuickJS, and returns PNG bytes.</desc>
 
-  <style>
-    .frame { fill: var(--bg-0, #fcfcfc); stroke: var(--fg-2, #cfcfcf); stroke-width: 1; }
-    .pill { fill: var(--bg-0, #fcfcfc); }
-    .actor { fill: var(--bg-1, #f2f2f2); stroke: var(--fg-0, #111111); stroke-width: 1.25; }
-    .lifeline { stroke: var(--fg-2, #cfcfcf); stroke-width: 1.3; }
-    .group { fill: none; stroke: var(--fg-1, #575757); stroke-width: 1.1; stroke-dasharray: 5 4; }
-    .line-ink { fill: none; stroke: var(--fg-0, #111111); stroke-width: 1.25; }
-    .line-dashed { fill: none; stroke: var(--fg-1, #575757); stroke-width: 1.25; stroke-dasharray: 5 4; }
-    .arrow-ink { fill: var(--fg-0, #111111); }
-    .arrow-muted { fill: var(--fg-1, #575757); }
-    .sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .actor-title { font-size: 13px; font-weight: 700; fill: var(--fg-0, #111111); }
-    .actor-sub { font-size: 10px; fill: var(--fg-1, #575757); }
-    .msg { font-size: 11px; font-weight: 500; fill: var(--fg-0, #111111); }
-    .msg-mono { font-size: 10.5px; font-weight: 500; fill: var(--fg-0, #111111); }
-    .msg-muted { font-size: 11px; font-weight: 500; fill: var(--fg-1, #575757); }
-    .group-label { font-size: 11px; font-weight: 700; fill: var(--fg-1, #575757); }
-    .credit { font-size: 10px; fill: var(--fg-1, #575757); }
-    .credit-link { text-decoration: underline; }
-    @media (prefers-color-scheme: dark) {
-      .frame, .pill { fill: var(--bg-0, #111111); }
-      .frame { stroke: var(--fg-2, #333333); }
-      .actor { fill: var(--bg-1, #1a1a1a); stroke: var(--fg-0, #ededed); }
-      .lifeline { stroke: var(--fg-2, #333333); }
-      .group, .line-dashed { stroke: var(--fg-1, #a3a3a3); }
-      .line-ink { stroke: var(--fg-0, #ededed); }
-      .arrow-ink { fill: var(--fg-0, #ededed); }
-      .arrow-muted { fill: var(--fg-1, #a3a3a3); }
-      .actor-title, .msg, .msg-mono { fill: var(--fg-0, #ededed); }
-      .actor-sub, .msg-muted, .group-label, .credit { fill: var(--fg-1, #a3a3a3); }
-    }
-  </style>
-
   <!-- Frame -->
   <rect x="0.5" y="0.5" width="879" height="573" class="frame" />
 

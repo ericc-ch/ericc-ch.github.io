@@ -2,31 +2,6 @@
   <title id="t">Release binary size: unwind vs. stable abort vs. nightly</title>
   <desc id="d">tinybrowser release binary size at commits 305e79cc, ea114203, fe728531 on an earlier dynamically-linked Linux build: 13.59 MiB with panic=unwind, 12.19 MiB on stable panic=abort, 10.61 MiB on nightly build-std with force-unwind-tables=no, and 9.79 MiB with immediate-abort.</desc>
 
-  <style>
-    .box { fill: var(--bg-1, #f2f2f2); stroke: var(--fg-2, #cfcfcf); stroke-width: 1; }
-    .track { fill: var(--bg-2, #e8e8e8); }
-    .bar-muted { fill: var(--fg-1, #575757); }
-    .bar-ink { fill: var(--fg-0, #111111); }
-    .bar-reverted { fill: var(--fg-2, #cfcfcf); stroke: var(--fg-1, #575757); stroke-width: 1; }
-    .sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .title { font-size: 15.5px; font-weight: 700; fill: var(--fg-0, #111111); }
-    .label { font-size: 13px; font-weight: 500; fill: var(--fg-0, #111111); }
-    .sublabel { font-size: 10.5px; fill: var(--fg-1, #575757); }
-    .val { font-size: 13px; font-weight: 600; fill: var(--fg-0, #111111); }
-    .delta { font-size: 11px; fill: var(--fg-1, #575757); }
-    .foot { font-size: 9.5px; fill: var(--fg-1, #575757); }
-    @media (prefers-color-scheme: dark) {
-      .box { fill: var(--bg-1, #1a1a1a); stroke: var(--fg-2, #333333); }
-      .track { fill: var(--bg-2, #242424); }
-      .bar-muted { fill: var(--fg-1, #a3a3a3); }
-      .bar-ink { fill: var(--fg-0, #ededed); }
-      .bar-reverted { fill: var(--fg-2, #333333); stroke: var(--fg-1, #a3a3a3); }
-      .title, .label, .val { fill: var(--fg-0, #ededed); }
-      .sublabel, .delta, .foot { fill: var(--fg-1, #a3a3a3); }
-    }
-  </style>
-
   <rect x="0.5" y="0.5" width="799" height="343" class="box" />
 
   <text x="28" y="38" class="sans title">Release binary size: unwind vs. stable abort vs. nightly</text>

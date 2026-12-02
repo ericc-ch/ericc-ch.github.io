@@ -10,8 +10,22 @@
   blockquote,
   figure,
   pre,
+  details,
   .table {
     margin-block: 0 1.5em;
+  }
+
+  summary {
+    cursor: pointer;
+    color: var(--fg-1);
+  }
+
+  summary:hover {
+    color: var(--fg-0);
+  }
+
+  details > summary + * {
+    margin-top: 0.75em;
   }
 
   h2,
@@ -62,6 +76,185 @@
 
   img {
     height: auto;
+  }
+
+  /* Diagrams are inlined, so one copy of their rules reads the page tokens and
+     follows the theme. `svg-figures.ts` strips the per-file styles. */
+  svg.diagram {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  svg.diagram .sans {
+    font-family: var(--font-sans);
+  }
+
+  svg.diagram .mono {
+    font-family: var(--font-mono);
+  }
+
+  svg.diagram .box {
+    fill: var(--bg-1);
+    stroke: var(--fg-2);
+    stroke-width: 1;
+  }
+
+  svg.diagram .track {
+    fill: var(--bg-2);
+  }
+
+  svg.diagram .bar-muted {
+    fill: var(--fg-1);
+  }
+
+  svg.diagram .bar-ink {
+    fill: var(--fg-0);
+  }
+
+  svg.diagram .bar-dashed {
+    fill: var(--bg-0);
+    stroke: var(--fg-0);
+    stroke-width: 1.1;
+    stroke-dasharray: 4 3;
+  }
+
+  svg.diagram .bar-reverted {
+    fill: var(--fg-2);
+    stroke: var(--fg-1);
+    stroke-width: 1;
+  }
+
+  svg.diagram .frame {
+    fill: var(--bg-0);
+    stroke: var(--fg-2);
+    stroke-width: 1;
+  }
+
+  svg.diagram .pill {
+    fill: var(--bg-0);
+  }
+
+  svg.diagram .actor {
+    fill: var(--bg-1);
+    stroke: var(--fg-0);
+    stroke-width: 1.25;
+  }
+
+  svg.diagram .lifeline {
+    stroke: var(--fg-2);
+    stroke-width: 1.3;
+  }
+
+  svg.diagram .group {
+    fill: none;
+    stroke: var(--fg-1);
+    stroke-width: 1.1;
+    stroke-dasharray: 5 4;
+  }
+
+  svg.diagram .line-ink {
+    fill: none;
+    stroke: var(--fg-0);
+    stroke-width: 1.25;
+  }
+
+  svg.diagram .line-dashed {
+    fill: none;
+    stroke: var(--fg-1);
+    stroke-width: 1.25;
+    stroke-dasharray: 5 4;
+  }
+
+  svg.diagram .arrow-ink {
+    fill: var(--fg-0);
+  }
+
+  svg.diagram .arrow-muted {
+    fill: var(--fg-1);
+  }
+
+  svg.diagram .title {
+    font-size: 15.5px;
+    font-weight: 700;
+    fill: var(--fg-0);
+  }
+
+  svg.diagram .label {
+    font-size: 13px;
+    font-weight: 500;
+    fill: var(--fg-0);
+  }
+
+  svg.diagram .label-bold {
+    font-size: 13px;
+    font-weight: 700;
+    fill: var(--fg-0);
+  }
+
+  svg.diagram .val {
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--fg-0);
+  }
+
+  svg.diagram .sublabel {
+    font-size: 10.5px;
+    fill: var(--fg-1);
+  }
+
+  svg.diagram .delta {
+    font-size: 10.5px;
+    fill: var(--fg-1);
+  }
+
+  svg.diagram .foot {
+    font-size: 9.5px;
+    fill: var(--fg-1);
+  }
+
+  svg.diagram .actor-title {
+    font-size: 13px;
+    font-weight: 700;
+    fill: var(--fg-0);
+  }
+
+  svg.diagram .actor-sub {
+    font-size: 10px;
+    fill: var(--fg-1);
+  }
+
+  svg.diagram .msg {
+    font-size: 11px;
+    font-weight: 500;
+    fill: var(--fg-0);
+  }
+
+  svg.diagram .msg-mono {
+    font-size: 10.5px;
+    font-weight: 500;
+    fill: var(--fg-0);
+  }
+
+  svg.diagram .msg-muted {
+    font-size: 11px;
+    font-weight: 500;
+    fill: var(--fg-1);
+  }
+
+  svg.diagram .group-label {
+    font-size: 11px;
+    font-weight: 700;
+    fill: var(--fg-1);
+  }
+
+  svg.diagram .credit {
+    font-size: 10px;
+    fill: var(--fg-1);
+  }
+
+  svg.diagram .credit-link {
+    text-decoration: underline;
   }
 
   figcaption {
@@ -132,7 +325,7 @@
       justify-content: space-between;
       gap: var(--space-4);
       margin: 0;
-      padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+      padding: var(--space-1) var(--space-3);
       background: var(--bg-1);
       border-bottom: 1px solid var(--fg-2);
       font-size: var(--text-sm);

@@ -164,7 +164,7 @@ tinybrowser doesn't actually use ICU4X for `Intl.Segmenter` yet. So adding Chine
 As for Korean, it's just for the vibes.
 
 Why did I skip Russian? I was blind and wasn't looking at the list properly and I just caught it when writing this blog post, so yeah.
-Yet Korean is in the list instead of Russian, I'm crying 😭.
+Yet Korean is in the list instead of Russian :)
 
 ![ICU locale data size on disk: full ICU4C at 33.1 MB, Chromium's ICU4C web subset at 10.7 MB, full ICU4X at 8.4 MB, and tinybrowser's 7 locales and 2 Intl APIs at 125.4 KB](./icu_data_size.svg)
 

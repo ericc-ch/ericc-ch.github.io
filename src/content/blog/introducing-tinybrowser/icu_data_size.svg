@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 344" width="800" height="344" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 21 745 306" width="745" height="306" role="img" aria-labelledby="t d">
   <title id="t">ICU locale data size (measured on disk)</title>
   <desc id="d">Measured ICU locale data sizes: ICU4C 78.2 full 31.6 MiB, Chromium/V8 icudtl.dat 10.2 MiB, ICU4X 2.4 full.postcard 8.0 MiB (~4x smaller at full scope), tinybrowser ICU4X 122.5 KiB (heavily sliced to 7 locales and 2 Intl APIs).</desc>
 

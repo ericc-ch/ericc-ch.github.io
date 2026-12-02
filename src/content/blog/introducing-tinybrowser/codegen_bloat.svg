@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 344" width="800" height="344" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 21 745 306" width="745" height="306" role="img" aria-labelledby="t d">
   <title id="t">Release binary size: codegen bloat cuts</title>
   <desc id="d">Release binary size at commits c5883ac2, d9b58a9c, 8aad43f8 on an earlier dynamically-linked Linux build: ~10.73 MiB baseline, 10.61 MiB after WebIDL conversion funnels, 10.47 MiB after postcard IPC, 10.43 MiB after #[inline(never)] installer (-293 KiB total).</desc>
 

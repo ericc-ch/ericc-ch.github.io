@@ -11,7 +11,7 @@ I built tinybrowser. It's a pretty tiny browser. As of this writing, it's 17 meg
 <details>
 <summary>Credits (tinybrowser wouldn't exist without them)</summary>
 
-Firefox, Chromium, WebKit: All mature, open-source browser engines. I heavily referenced so many code, architectural decisions, even had them as the WPT pass goal. To some extent maybe you can even say this is sort of a slopfork.
+Firefox, Chromium, WebKit: All mature, open-source browser engines. I heavily referenced so much code, so many architectural decisions, even used them as the WPT pass goal. To some extent maybe you can even say this is sort of a slopfork.
 
 Servo, Blitz, QuickJS: The major components that I use to build tinybrowser. What I did is more or less just gluing them together.
 
@@ -33,7 +33,7 @@ So many things caused this to happen.
 
 First, I always feel like I'm behind. I look at systems engineers, these guys know how to utilize low-level languages perfectly, they're awesome. I always feel like I'm stuck as a web dev. Even as a web dev, I was never that good. For example what I would consider good are: the core React team, someone at Cloudflare/Vercel, https://x.com/aidenybai.
 
-That made me want to learn Rust for so long, yet I always fail. The way I learn stuff usually is I need a concrete and actually useful project to build. Like I said I'm a web dev, with the web platform it feels like it can just accomplish 99% of my project ideas. For example, I tried making a set of desktop widgets once with Bun + OpenTUI, which worked. I guess my mistake here is I didn't really push myself enough. I was satisfied with it just working and never looked back. I wasn't determined enough to get every single drop of performance, to have better D-Bus binding, to have solid integration with my DE.
+That made me want to learn Rust for so long, yet I always fail. The way I learn stuff usually is I need a concrete and actually useful project to build. Like I said, I'm a web dev. With the web platform, it feels like it can just accomplish 99% of my project ideas. For example, I tried making a set of desktop widgets once with Bun + OpenTUI, which worked. I guess my mistake here is I didn't really push myself enough. I was satisfied with it just working and never looked back. I wasn't determined enough to get every single drop of performance, to have better D-Bus bindings, to have solid integration with my DE.
 
 Then Theo gave a [talk at AI Engineer](https://youtu.be/xUnRQ9vLXxo).
 
@@ -61,7 +61,7 @@ In my head, what I was gonna do was just:
 - Tell OpenCode to make it faster and smaller and make it run on my phone
 
 And it didn't work at all
-I tried having OpenCode explain Obscura codebase and my brain can't handle it
+I tried having OpenCode explain the Obscura codebase and my brain can't handle it
 Smarter AI didn't really make my slow brain learn faster
 
 [image](./tinybrowser_architecture.svg)
@@ -69,17 +69,17 @@ Smarter AI didn't really make my slow brain learn faster
 
 Like I don't know why the crates are laid out like this, I don't know how the verification loop is set up, I don't know the architecture, etc
 Which sounds like I can just ask my agent these questions, and I did. But my brain wasn't brain-ing for some reason
-I mean, I don't even know how Rust works. Learning Rust + learning browser engineering + understanding existing codebase is just too much for my brain at once
+I mean, I don't even know how Rust works. Learning Rust + learning browser engineering + understanding the existing codebase is just too much for my brain at once
 So I say fuck it let's just learn how to drive agents in a codebase, from scratch, that I won't have 100% understanding of (again Theo reference), but at least I grow with it, that way I at least have some sense of what where why things are
 
 Fortunately people have already made other better browsers. And browsers are one of the most used pieces of software on planet Earth, probably (I don't have any numbers). You know what that means? Browsers have a shitload of tests! And you know what's the most important stuff for agentic development™? Verification loop! In other words, tests!!!
 
 [this should be WPT FYI image]
-FYI you can see tinybrowser WPT results in tinybrowser website
+FYI you can see tinybrowser WPT results on the tinybrowser website
 
-There's this thing called WPT (Web Platform Tests) literally a complete browser engine test suite.
+There's this thing called WPT (Web Platform Tests), literally a complete browser engine test suite.
 
-- WPT, tests the whole browser engine
+- WPT tests the whole browser engine
 - Test262, tests JS engine conformance
 
 That's it actually
@@ -89,7 +89,7 @@ But also other protocols that I want to implement also have test suites. CDP, We
 ## But How Can It Be So Tiny?
 
 You wanna see some engineering tricks?
-Unfortunately there's not that many tricks here.
+Unfortunately there aren't that many tricks here.
 Because most of the tricks are done by none other than https://bellard.org/.
 
 It's QuickJS!
@@ -105,7 +105,7 @@ Basically using QuickJS alone instead of V8/JSC reduces the size by [idk how muc
 Basically Intl API
 But it's also hella big
 
-Yes we can selectively enable features and language but the original libicu / ICU4C is monolithic by design
+Yes we can selectively enable features and languages but the original libicu / ICU4C is monolithic by design
 
 of course I had AI to research this and it found ICU4X
 the newer Rust rewrite! and it's more modular by design, at least that's my understanding
@@ -120,7 +120,7 @@ I mean if you look at their GitHub readme
 > - Availability and ease of use in multiple programming languages
 > - Written by internationalization experts to encourage best practices
 
-Literally first point is to be small, this is a perfect fit for tinybrowser
+Literally the first point is to be small. This is a perfect fit for tinybrowser
 
 [graphic of simple comparison ICU4C vs ICU4X compiled, all features, all languages]
 
@@ -135,13 +135,13 @@ https://www.npmjs.com/search?page=0&q=%40formatjs&sortBy=downloads_monthly
 yes I had my AI research which FormatJS polyfill is the most downloaded
 
 there's no real target tho for features
-I just tried to jam as much features as I can and skipped the big ones
+I just tried to jam as many features as I could and skipped the big ones
 You can see the feature list at [intl.rs]
 
-But Erick that's just a regular Rust code, wdym that's a feature list
+But Erick, that's just a regular Rust code, wdym that's a feature list
 YES AND THAT'S WHAT'S GREAT ABOUT ICU4X
 --markers-for-bin BABYYYYY
-the datagen inspects your built binary and only include features you're actually using
+the datagen inspects your built binary and only includes features you're actually using
 wow
 technology
 
@@ -150,7 +150,7 @@ For languages we can take a look at
 https://w3techs.com/technologies/overview/content_language
 https://commoncrawl.github.io/cc-crawl-statistics/plots/languages
 
-Looking at both list, I come up with the top 5+2
+Looking at both lists, I came up with the top 5+2
 
 - en-US (English US)
 - es-ES (Spanish)
@@ -162,7 +162,7 @@ Looking at both list, I come up with the top 5+2
 
 Why the bonus you ask?
 Chinese and Japanese don't have spaces between words
-So [Intl.Segmenter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter) needs some kind of dictionary in order to be able to tell where break words
+So [Intl.Segmenter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter) needs some kind of dictionary in order to be able to tell where to break words
 And this dictionary is shared between Chinese and Japanese, since they share many characters
 So even if we only have Japanese, we still need that whole dictionary that contains Chinese
 Adding Chinese is basically free
@@ -171,7 +171,7 @@ BUT
 
 tinybrowser doesn't actually use ICU4X for Intl.Segmenter yet. So adding Chinese isn't actually free, and everything I've said before doesn't really matter UNTIL I actually add Intl.Segmenter. But I will so don't worry.
 
-As for Korean it's just for the vibes
+As for Korean, it's just for the vibes
 Why did I skip Russian? I was blind and wasn't looking at the list properly and I just caught it when writing this blog post so yeah
 (And Korean is in the list instead of Russian I'm crying)
 
@@ -312,8 +312,8 @@ This is called monomorphization.
 
 Usually not really a concern but here in tinybrowser we're committed to make it as tiny as possible.
 
-I know comparing it with TypeScript isn't fair at all, this is just to give you (me) some ideas how it actually works.
-Rust does this for a reason: it's faster to have a specialized copy for each type (monomorphize) as opposed to reading a pointer then call the correct function for the type.
+I know comparing it with TypeScript isn't fair at all, this is just to give you (me) some ideas on how it actually works.
+Rust does this for a reason: it's faster to have a specialized copy for each type (monomorphize) as opposed to reading a pointer then calling the correct function for the type.
 TypeScript doesn't care about runtime at all since it's all just JavaScript. So the compiler can just strip the generic types and call it a day.
 
 Why does this matter?
@@ -330,8 +330,8 @@ Function::new_native(ctx, |args| get_attribute(args));    // Closure #2
 Function::new_native(ctx, |args| remove_attribute(args)); // Closure #3
 ```
 
-Which as you can see, it's a generic over F.
-And there are tens of hundreds of Web APIs.
+Which, as you can see, is a generic over F.
+And there are tens or hundreds of Web APIs.
 So yeah, it kinda adds up.
 
 So the solution here, cooked up by me and my agent, is this
@@ -357,11 +357,11 @@ Every registration now uses the same `HostCall { dispatch, operation }` struct. 
 
 [graphic showing the size difference before and after]
 
-But that's not the only codegen bloat folks
+But that's not the only codegen bloat, folks
 
 There are 2 other smaller things that I did to further reduce the size related to codegen
 
-First is `#[inline(never)]`. The compiler loves inlining function, which in general makes a program runs faster (less indirection).
+First is `#[inline(never)]`. The compiler loves inlining functions, which in general makes a program run faster (less indirection).
 
 ```rust
 // What you write:
@@ -386,7 +386,7 @@ fn install_all() {
 
 But again in tinybrowser we condemn this kind of stuff so BE GONE INLINING.
 
-Second thing, I used `serde_json` for internal IPC right. This is usually, again all typical and ok. But the way serde + serde_json works is for each serializable type, it generates a serializer and parser. For internal IPC between browser and renderer, this isn't really useful or needed. So I switched to `postcard` instead.
+Second thing, I used `serde_json` for internal IPC, right? This is, again, all typical and ok. But the way serde + serde_json works is for each serializable type, it generates a serializer and parser. For internal IPC between browser and renderer, this isn't really useful or needed. So I switched to `postcard` instead.
 
 And to make the difference between them clearer, I'm just gonna show you an illustration again.
 
@@ -441,24 +441,24 @@ fn deserialize_command_postcard(bytes: &[u8]) -> Result<Command> {
 }
 ```
 
-And all those codegen stuff results down to:
+And all that codegen stuff boils down to:
 
 [some graphic before after those fixes]
 
 ### And Other Small Stuff
 
-Some other compiler flags which I genuinely cannot remember. But I asked my agent to research and find out about optimal compiler flags. Which I did understand it at the time, but I've already forgotten.
+Some other compiler flags which I genuinely cannot remember. But I asked my agent to research and find out about optimal compiler flags. Which I did understand at the time, but I've already forgotten.
 
 Also I (my agent) wrote a tiny Skia backend for `anyrender` (rendering engine used by Blitz)
 But then Blitz upstream also added the same thing along the way so I nuked mine.
 
-All that adds up to about ~17MB single binary on Linux.
+All that adds up to about a 17MB single binary on Linux.
 Which I'm pretty proud of.
 And also achieved without binary packing / compressing / UPX.
 
-Tho yes there are a lot more to be trimmed size wise
+Tho yes there is a lot more to trim, size-wise
 For example the lowest hanging fruit I can think of is duplicated dependencies
-Theoretically I can get rid of all of them by forking everything, eg [give an example case]
+Theoretically I can get rid of all of them by forking everything, e.g. [give an example case]
 But I don't have the time nor the token so imma stop here
 For now
 
@@ -470,11 +470,11 @@ tinybrowser is very much still experimental. I'm still learning about browser de
 - Headless one-shot rendering only
 - No Service Workers and other Web APIs that I haven't even checked yet
 - No out of process iframe (OOPIF) isolation yet
-- OS sandboxing is theoretically there (Landlock + seccomp-BPF on Linux, Seatbelt on macOS, Job Object + Low Integrity + process mitigations on Windows), but tinybrowser only has 1 user as of now so it's not battle tested.
+- OS sandboxing is theoretically there (Landlock + seccomp-BPF on Linux, Seatbelt on macOS, Job Object + Low Integrity + process mitigations on Windows), but tinybrowser only has 1 user as of now, so it's not battle-tested.
 
 ## Closing
 
 If you want to try it out, you can check out the [WASM demo](https://tinybrowser.ericc.ch/demo) or tell your agent to install it, point it to https://tinybrowser.ericc.ch/ and it'll figure out the rest. If you find any issues (you will), please file them on GitHub and I'll get it fixed.
 
 Thanks for reading!
-Know that I appreciate it because I suck at writing and you manage to survive til the end of the post :)
+Know that I appreciate it because I suck at writing and you managed to survive til the end of the post :)

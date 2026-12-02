@@ -23,7 +23,7 @@ Also shoutout to:
 
 - My girlfriend who's keeping me sane during these crazy times
 - [Nick Miller](https://x.com/nickwm) for blessing me with Cursor credits earlier this year in Cursor Cafe Jakarta
-- Anomaly team for rebase.tv, they basically gave me free OpenCode Go for months
+- Anomaly team for [rebase.tv](https://app.rebase.tv/), they basically gave me free OpenCode Go for months
 
 </details>
 

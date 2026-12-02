@@ -1,40 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="28 21 745 306" width="745" height="306" role="img" aria-labelledby="t d">
   <title id="t">Release binary size: unwind vs. stable abort vs. nightly</title>
-  <desc id="d">tinybrowser release binary size at commits 305e79cc, ea114203, fe728531 on an earlier dynamically-linked Linux build: 13.59 MiB with panic=unwind, 12.19 MiB on stable panic=abort, 10.61 MiB on nightly build-std with force-unwind-tables=no, and 9.79 MiB with immediate-abort.</desc>
+  <desc id="d">tinybrowser v0.0.8 static musl Linux release binary size: 24.01 MB with panic=unwind, 21.54 MB with prebuilt std and panic=abort, 19.20 MB shipped on nightly build-std with force-unwind-tables=no, and 18.14 MB with immediate-abort (reverted).</desc>
 
   <text x="28" y="38" class="sans title">Release binary size: unwind vs. stable abort vs. nightly</text>
 
-  <!-- Row 1: 13.59 MiB (100%) -->
+  <!-- Row 1: 24.01 MB (100%) -->
   <text x="28" y="80" class="sans label">panic = "unwind"</text>
   <text x="28" y="96" class="mono sublabel">full stack unwinding + .eh_frame</text>
   <rect x="280" y="72" width="342" height="22" class="track" />
   <rect x="280" y="72" width="342" height="22" class="bar-muted" />
-  <text x="772" y="80" text-anchor="end" class="mono val">13.59 MiB</text>
+  <text x="772" y="80" text-anchor="end" class="mono val">24.01 MB</text>
   <text x="772" y="96" text-anchor="end" class="mono delta">baseline</text>
 
-  <!-- Row 2: 12.19 MiB (89.7%) -->
-  <text x="28" y="138" class="sans label">Stable + panic = "abort"</text>
-  <text x="28" y="154" class="mono sublabel">prebuilt std, .eh_frame still emitted</text>
+  <!-- Row 2: 21.54 MB (89.7%) -->
+  <text x="28" y="138" class="sans label">Prebuilt std + panic = "abort"</text>
+  <text x="28" y="154" class="mono sublabel">no build-std, .eh_frame still emitted</text>
   <rect x="280" y="130" width="342" height="22" class="track" />
   <rect x="280" y="130" width="306.8" height="22" class="bar-muted" />
-  <text x="772" y="138" text-anchor="end" class="mono val">12.19 MiB</text>
-  <text x="772" y="154" text-anchor="end" class="mono delta">-1.40 MiB (-10%)</text>
+  <text x="772" y="138" text-anchor="end" class="mono val">21.54 MB</text>
+  <text x="772" y="154" text-anchor="end" class="mono delta">-2.47 MB (-10%)</text>
 
-  <!-- Row 3: 10.61 MiB (78.1%) -->
+  <!-- Row 3: 19.20 MB (80.0%) -->
   <text x="28" y="196" class="sans label">Nightly + build-std (shipped)</text>
   <text x="28" y="212" class="mono sublabel">abort + force-unwind-tables=no</text>
   <rect x="280" y="188" width="342" height="22" class="track" />
-  <rect x="280" y="188" width="267.0" height="22" class="bar-ink" />
-  <text x="772" y="196" text-anchor="end" class="mono val">10.61 MiB</text>
-  <text x="772" y="212" text-anchor="end" class="mono delta">-2.98 MiB (-22%)</text>
+  <rect x="280" y="188" width="273.6" height="22" class="bar-ink" />
+  <text x="772" y="196" text-anchor="end" class="mono val">19.20 MB</text>
+  <text x="772" y="212" text-anchor="end" class="mono delta">-4.80 MB (-20%)</text>
 
-  <!-- Row 4: 9.79 MiB (72.0%) -->
+  <!-- Row 4: 18.14 MB (75.6%) -->
   <text x="28" y="254" class="sans label">Nightly + immediate-abort</text>
   <text x="28" y="270" class="mono sublabel">reverted (no crash logs)</text>
   <rect x="280" y="246" width="342" height="22" class="track" />
-  <rect x="280" y="246" width="246.4" height="22" class="bar-reverted" />
-  <text x="772" y="254" text-anchor="end" class="mono val">9.79 MiB</text>
-  <text x="772" y="270" text-anchor="end" class="mono delta">-3.80 MiB (-28%)</text>
+  <rect x="280" y="246" width="258.4" height="22" class="bar-reverted" />
+  <text x="772" y="254" text-anchor="end" class="mono val">18.14 MB</text>
+  <text x="772" y="270" text-anchor="end" class="mono delta">-5.87 MB (-24%)</text>
 
-  <text x="28" y="324" class="sans foot">Measured at commits 305e79cc, ea114203, fe728531 on an earlier dynamically-linked Linux build (before static musl + vendored OpenSSL).</text>
+  <text x="28" y="324" class="sans foot">Measured on tinybrowser v0.0.8 static x86_64-unknown-linux-musl + vendored OpenSSL (local GCC 16 musl build; CI release is 19.09 MB).</text>
 </svg>

@@ -6,14 +6,14 @@ tags: ["browser", "rust", "ai"]
 published: false
 ---
 
-I built tinybrowser. It's a pretty tiny browser. As of this writing, it's around 17 megabytes, which to me is pretty tiny.
+I built tinybrowser. It's a pretty tiny browser. As of this writing, it's around 19 megabytes (Linux), which to me is pretty tiny.
 
 <details>
 <summary>Credits (tinybrowser wouldn't exist without them)</summary>
 
-Firefox, Chromium, WebKit: All mature, open source browser engines. I heavily referenced so much code, so many architectural decisions, even used them as the WPT pass goal. To some extent maybe you can even say this is sort of a slopfork.
+Firefox, Chromium: Mature, open source browser engines. I referenced their code, architectural decisions, and used them as the WPT pass goal.
 
-Servo, Blitz, QuickJS: The major components that I use to build tinybrowser. What I did is more or less just gluing them together.
+Servo crates (Stylo, html5ever, etc.), Blitz, QuickJS-ng: The major components that I use to build tinybrowser. What I did is more or less just gluing them together.
 
 Kitesurf, Obscura: The Kitesurf launch blog inspired me to try to make my own browser. Obscura showed me that it's definitely possible for an individual to do it (I assume whoever made it is an individual), and heck, tinybrowser originally was a fork of Obscura (yes originally, not anymore).
 
@@ -33,7 +33,7 @@ So many things caused this to happen.
 
 First, I always feel like I'm behind. I look at systems engineers. These guys know how to utilize low-level languages perfectly. They're awesome. I always feel like I'm stuck as a web dev. Even as a web dev, I was never that good. For example, what I would consider good are: the core React team, someone at Cloudflare/Vercel, etc.
 
-That made me want to learn Rust for so long, yet I always fail. The way I learn stuff usually by building a concrete and actually useful project for my own use case. As I said before, I'm a web dev. And to me it feels like I can just accomplish 99% of my project ideas using just the web platform.
+That made me want to learn Rust for so long, yet I always fail. The way I learn stuff is usually by building a concrete and actually useful project for my own use case. As I said before, I'm a web dev. And to me it feels like I can just accomplish 99% of my project ideas using just the web platform.
 
 For example, I tried making a set of desktop widgets once with Bun + OpenTUI, which worked! But the thing here was I didn't really push myself enough. I was satisfied with it just working and never looked back. I wasn't determined enough to get every single drop of performance, to have better D-Bus bindings, to have better integration with my DE, etc.
 
@@ -71,13 +71,12 @@ Smarter AI didn't really make my slow brain learn faster.
 Like, I don't know why the crates are laid out like this, I don't know how the verification loop is set up, I don't know the architecture, etc.
 Which sounds like I can just ask my agent these questions, and I did. But my brain wasn't brain-ing for some reason.
 
-I mean, I don't even know how Rust works. Learning Rust + learning browser engineering + understanding the existing codebase is just too much for my brain at
-once.
+I mean, I don't even know how Rust works. Learning Rust + learning browser engineering + understanding the existing codebase is just too much for my brain at once.
 So I say, fuck it, let's just learn how to drive agents in a codebase, from scratch, that I won't have 100% understanding of (again Theo reference), but at least I grow with it, that way I at least have some sense of what where why things are.
 
 Fortunately, people have already made other better browsers. And browsers are one of the most used pieces of software on planet Earth, probably (I don't have any numbers). You know what that means? Browsers have a shitload of tests! And you know what's the most important stuff for agentic development™? Verification loop! In other words, tests!!!
 
-There's this thing called WPT (Web Platform Tests), literally a complete browser engine test suite.
+There's this thing called WPT (Web Platform Tests), basically a ton of tests for browsers (also there's test262 for JS engines).
 
 ![The web-platform-tests dashboard, showing pass counts for Chrome, Edge, Firefox and Safari](./wpt_fyi.png)
 FYI, you can see [tinybrowser WPT results](https://tinybrowser.ericc.ch/wpt/) on the tinybrowser website.
@@ -88,13 +87,11 @@ Plus the other protocols that I want to implement also have test suites. CDP, We
 
 You wanna see some engineering tricks?
 Unfortunately there aren't that many tricks here.
-Because most of the tricks are done by none other than [Fabrice Bellard](https://bellard.org/).
+Because most of the tricks are done by [Fabrice Bellard](https://bellard.org/) and Charlie Gordon (who created QuickJS), and the [QuickJS-ng](https://quickjs-ng.github.io/quickjs/) team.
 
-It's QuickJS!
+Basically using QuickJS-ng alone instead of V8/JSC reduces the size by this much:
 
-Basically using QuickJS alone instead of V8/JSC reduces the size by this much:
-
-![Stripped Linux x86_64 binary sizes: SpiderMonkey 44.1 MiB, JavaScriptCore 37.5 MiB, V8 31.9 MiB, the whole tinybrowser at 18.2 MiB, QuickJS 1.7 MiB](./js_engine_size.svg)
+![Stripped Linux x86_64 binary sizes: SpiderMonkey 46.2 MB, JavaScriptCore 39.3 MB, V8 33.5 MB, the whole tinybrowser at 19.1 MB, QuickJS-ng 1.7 MB](./js_engine_size.svg)
 
 ### ICU
 
@@ -105,9 +102,9 @@ But it's also hella big.
 
 Yes, we can selectively enable features and languages, but the original libicu / ICU4C is monolithic by design.
 
-Of course, I had my agent to research more about this, and it found ICU4X, The newer Rust rewrite! It's more modular by design, at least that's my understanding.
+Of course, I had my agent research more about this, and it found ICU4X, the newer Rust rewrite! It's more modular by design, at least that's my understanding.
 
-Yes even on the original `libicu` you can pick and choose features and language, but in ICU4X for example, you can also have it deduplicate code (which makes it smaller).
+Yes even on the original `libicu` you can pick and choose features and languages, but ICU4X can apparently deduplicate locale data (which makes it way smaller).
 
 I mean, if you look at their GitHub readme
 
@@ -126,15 +123,15 @@ How to decide? What to pick?
 For which features to pick, I (my agent) took a look at [Chrome Platform Status](https://chromestatus.com/metrics/feature/popularity) and, funnily enough, the [@formatjs polyfills npm download stats](https://www.npmjs.com/search?page=0&q=%40formatjs&sortBy=downloads_monthly).
 Yes, I had my agent research which FormatJS polyfill is the most downloaded (in my head more downloads = more used).
 
-There's no real target or threshold though for features. I just tried to jam as many features as I could and skipped the big ones (looking at you `Intl.Segmenter`). You can which features I end up picked at [`intl.rs`](https://github.com/tinybrowser-dev/tinybrowser/blob/main/crates/renderer/src/js/intl.rs).
+There's no real target or threshold though for features. I started with the most used ones (`NumberFormat` and `DateTimeFormat` for now) and skipped the big ones (looking at you `Intl.Segmenter`). You can see which features I ended up picking in [`intl.rs`](https://github.com/tinybrowser-dev/tinybrowser/blob/main/crates/renderer/src/js/intl.rs).
 
-But Erick, isn't that just a regular Rust code?
+But Erick, isn't that just regular Rust code?
 
 YES AND THAT'S WHAT'S GREAT ABOUT ICU4X.
 
 `--markers-for-bin` BABYYYYY.
 
-ICU4X has a tool that inspects your built binary and only includes features you're actually using!
+ICU4X has a tool that inspects your built binary and only packs the locale data you're actually using!
 
 ![A cheering man with a "TECNOLOGIA" caption](./ptkfans-technologia.webp)
 
@@ -169,7 +166,7 @@ As for Korean, it's just for the vibes.
 Why did I skip Russian? I was blind and wasn't looking at the list properly and I just caught it when writing this blog post, so yeah.
 Yet Korean is in the list instead of Russian, I'm crying 😭.
 
-![ICU locale data size on disk: full ICU4C at 31.6 MiB, Chromium's ICU4C web subset at 10.2 MiB, full ICU4X at 8.0 MiB, and tinybrowser's 7 locales and 2 Intl APIs at 122.5 KiB](./icu_data_size.svg)
+![ICU locale data size on disk: full ICU4C at 33.1 MB, Chromium's ICU4C web subset at 10.7 MB, full ICU4X at 8.4 MB, and tinybrowser's 7 locales and 2 Intl APIs at 125.4 KB](./icu_data_size.svg)
 
 ### Unwind Tables
 
@@ -183,11 +180,11 @@ When Rust panics, it can have 2 different behaviors depending on what you pick:
 You can probably guess which one is used for tinybrowser.
 Yes, of course it's abort. But it doesn't stop there.
 
-- QuickJS isn't compiled by rustc, so it still emits its own tables.
+- QuickJS-ng is compiled by the C compiler, so it still emits its own unwind tables.
 - `rustc` emits the unwind table even though we are using abort
 - Prebuilt `std` also contains the table
 
-For QuickJS, the solution is pretty straightforward. We just have to tweak the C compiler flags.
+For QuickJS-ng, the solution is pretty straightforward. We just have to tweak the C compiler flags.
 
 As for the other two, the first approach I tried was to strip the unwind tables from the release binary using `objcopy`.
 But this just adds complexity to the release workflow, and my agent wrote the whole script.
@@ -230,11 +227,11 @@ printf '%s: %s -> %s bytes\n' "$BIN" "$before" "$after"
 So I had my agent look more into it and found out that:
 
 - Rust nightly allows us to build `std` from source so it won't have the table in it.
-- Rust nightly allows us to put `force-unwind-tables=no` inside `[profile.release]` via `profile-rustflags`, which means there's no need for post-link surgery anymore (as opposed to a single global config affecting both debug and release build).
+- Rust nightly allows us to put `force-unwind-tables=no` inside `[profile.release]` via `profile-rustflags`, which means there's no need for post-link surgery anymore (as opposed to a single global config affecting both debug and release builds).
 
 As you can see, the saner, simpler solution is to just migrate to Rust nightly. Surely this won't have any consequences at all.
 
-![Release binary size, from panic = "unwind" at 13.59 MiB down to 9.79 MiB with nightly build-std and immediate-abort](./unwind_binary_size.svg)
+![Static Linux release binary size (v0.0.8): from panic = "unwind" at 24.01 MB down to 19.20 MB shipped with nightly build-std (and 18.14 MB with immediate-abort, which was reverted because it dropped crash logs)](./unwind_binary_size.svg)
 
 ### Codegen Bloat
 
@@ -281,7 +278,7 @@ fn main() {
 }
 ```
 
-and now compile it.
+and now compile it (conceptually).
 
 ```rust
 fn identity_i32(x: i32) -> i32 {
@@ -348,7 +345,7 @@ Function::new_native(ctx, HostCall { dispatch: element::dispatch, operation: Ope
 Function::new_native(ctx, HostCall { dispatch: element::dispatch, operation: Operation(1) });
 ```
 
-Every registration now uses the same `HostCall { dispatch, operation }` struct. Which means all of them are the same type: `Function::new_native<HostCall>`.
+Every registration now uses the same `HostCall { dispatch, operation }` struct. Which means all of them are the same type: `Function::new_native<HostCall>`. (There's also something about funnels and `CEReactions` which I swear I understood about it when I worked on it but I don't anymore and I just wanna get this blog out god please)
 
 But that's not the only codegen bloat, folks.
 
@@ -373,7 +370,7 @@ fn install_all() {
     // ...full 590 bytes copy-pasted for Element...
     // ...full 590 bytes copy-pasted for Document...
     // ...full 590 bytes copy-pasted for HTMLInputElement...
-    // (repeated 90 times = 183 KiB!)
+    // (repeated 90 times: ~47 KB of duplicated glue, bringing the install family to ~183 KB total!)
 }
 ```
 
@@ -393,7 +390,7 @@ enum Command {
 }
 ```
 
-Using `serde_json`, it (roughly, for illustrative purpose) compiles down to this:
+Using `serde_json`, it (roughly, for illustrative purposes) compiles down to this:
 
 ```rust
 fn deserialize_command_json(bytes: &[u8]) -> Result<Command> {
@@ -434,9 +431,9 @@ fn deserialize_command_postcard(bytes: &[u8]) -> Result<Command> {
 }
 ```
 
-And all that codegen stuff boils down to:
+And all that codegen stuff boils down to (measured on the old dynamically linked Linux build):
 
-![Release binary size at each codegen cut: ~10.73 MiB baseline down to 10.43 MiB after the WebIDL, postcard and inline(never) fixes](./codegen_bloat.svg)
+![Release binary size on an earlier dynamically-linked Linux build at each codegen cut: ~11.25 MB baseline down to 10.94 MB after the WebIDL, postcard, and inline(never) fixes](./codegen_bloat.svg)
 
 Damn that does almost nothing.
 
@@ -444,24 +441,21 @@ Damn that does almost nothing.
 
 Some other compiler flags which I genuinely cannot remember. But I asked my agent to research and find out about optimal compiler flags. Which I did understand at the time, but I've already forgotten.
 
-Also I (my agent) wrote a tiny Skia backend for `anyrender` (rendering engine used by Blitz).
+Also I (my agent) wrote a `tiny-skia` backend for `anyrender` (the rendering abstraction used by Blitz).
 But then Blitz upstream also added the same thing along the way so I nuked mine.
 
-All that adds up to about a 17MB single binary on Linux.
+All that adds up to about a 19 MB single binary on Linux.
 Which I'm pretty proud of.
 And also achieved without binary packing / compressing / UPX.
 
-Thare is still a lot more to trim, size wise.
-For example, the lowest hanging fruit I can think of is duplicated dependencies.
-Theoretically I can get rid of all of them by forking everything. For example, `webdriver` is still on `base64` 0.22 while `cdp` and `net` are on 0.23, so both copies end up in the binary.
-But I don't have the time nor the token, so imma stop here.
-For now.
+There is still a lot more to trim, I'm pretty sure.
+But I have a stupid brain and I don't have the time (yet) nor the tokens (yet), so imma stop here for now.
 
 ## WEE WOO EXPERIMENTAL WARNING
 
 tinybrowser is very much still experimental. I'm still learning about browser development and Rust in general, so this is not meant to be used in production just yet.
 
-- No JIT (JavaScript runs on QuickJS)
+- No JIT (JavaScript runs on QuickJS-ng)
 - Headless one-shot rendering only
 - No Service Workers and other Web APIs that I haven't even checked yet
 - No out of process iframe (OOPIF) isolation yet

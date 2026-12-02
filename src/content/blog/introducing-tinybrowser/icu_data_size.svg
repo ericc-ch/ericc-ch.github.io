@@ -1,40 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="28 21 745 306" width="745" height="306" role="img" aria-labelledby="t d">
   <title id="t">ICU locale data size (measured on disk)</title>
-  <desc id="d">Measured ICU locale data sizes: ICU4C 78.2 full 31.6 MiB, Chromium/V8 icudtl.dat 10.2 MiB, ICU4X 2.4 full.postcard 8.0 MiB (~4x smaller at full scope), tinybrowser ICU4X 122.5 KiB (heavily sliced to 7 locales and 2 Intl APIs).</desc>
+  <desc id="d">Measured ICU locale data sizes: ICU4C 78.2 full 33.1 MB, Chromium/V8 icudtl.dat 10.7 MB, ICU4X 2.4 full.postcard 8.4 MB (~4x smaller at full scope), tinybrowser ICU4X 125.4 KB (heavily sliced to 7 locales and 2 Intl APIs).</desc>
 
   <text x="28" y="38" class="sans title">ICU locale data size (measured on disk)</text>
 
-  <!-- Row 1: ICU4C 78.2 full (31.58 MiB = 336 px) -->
+  <!-- Row 1: ICU4C 78.2 full (33.11 MB = 336 px) -->
   <text x="28" y="80" class="sans label">ICU4C 78.2 (full)</text>
   <text x="28" y="96" class="mono sublabel">all locales &amp; APIs (libicudata.so)</text>
   <rect x="286" y="74" width="336" height="20" class="track" />
   <rect x="286" y="74" width="336" height="20" class="bar-muted" />
-  <text x="772" y="80" text-anchor="end" class="mono val">31.6 MiB</text>
+  <text x="772" y="80" text-anchor="end" class="mono val">33.1 MB</text>
   <text x="772" y="96" text-anchor="end" class="mono delta">full scope</text>
 
-  <!-- Row 2: Chromium / V8 icudtl.dat (10.19 MiB = 108.4 px) -->
+  <!-- Row 2: Chromium / V8 icudtl.dat (10.68 MB = 108.4 px) -->
   <text x="28" y="138" class="sans label">Chromium / V8 ICU4C</text>
   <text x="28" y="154" class="mono sublabel">web subset (icudtl.dat)</text>
   <rect x="286" y="132" width="336" height="20" class="track" />
   <rect x="286" y="132" width="108.4" height="20" class="bar-muted" />
-  <text x="772" y="138" text-anchor="end" class="mono val">10.2 MiB</text>
+  <text x="772" y="138" text-anchor="end" class="mono val">10.7 MB</text>
   <text x="772" y="154" text-anchor="end" class="mono delta">trimmed for web</text>
 
-  <!-- Row 3: ICU4X 2.4 full.postcard (8.01 MiB = 85.2 px) -->
+  <!-- Row 3: ICU4X 2.4 full.postcard (8.40 MB = 85.2 px) -->
   <text x="28" y="196" class="sans label">ICU4X 2.4 (full)</text>
   <text x="28" y="212" class="mono sublabel">all locales &amp; APIs (full.postcard)</text>
   <rect x="286" y="190" width="336" height="20" class="track" />
   <rect x="286" y="190" width="85.2" height="20" class="bar-muted" />
-  <text x="772" y="196" text-anchor="end" class="mono val">8.0 MiB</text>
+  <text x="772" y="196" text-anchor="end" class="mono val">8.4 MB</text>
   <text x="772" y="212" text-anchor="end" class="mono delta">full scope (~4x smaller)</text>
 
-  <!-- Row 4: tinybrowser ICU4X (122.5 KiB = 3.5 px visible floor) -->
+  <!-- Row 4: tinybrowser ICU4X (125.4 KB = 3.5 px visible floor) -->
   <text x="28" y="254" class="sans label">tinybrowser (ICU4X)</text>
   <text x="28" y="270" class="mono sublabel">7 locales, 2 Intl APIs only</text>
   <rect x="286" y="248" width="336" height="20" class="track" />
   <rect x="286" y="248" width="3.5" height="20" class="bar-ink" />
-  <text x="772" y="254" text-anchor="end" class="mono val">122.5 KiB</text>
+  <text x="772" y="254" text-anchor="end" class="mono val">125.4 KB</text>
   <text x="772" y="270" text-anchor="end" class="mono delta">heavily sliced</text>
 
-  <text x="28" y="324" class="sans foot">Note: not apples-to-apples at the bottom row. 31.6 -&gt; 8.0 MiB is ICU4C vs. ICU4X at full scope; 8.0 MiB -&gt; 122.5 KiB is dropping most locales &amp; Intl APIs.</text>
+  <text x="28" y="324" class="sans foot">Note: not apples-to-apples at the bottom row. 33.1 -&gt; 8.4 MB is ICU4C vs. ICU4X at full scope; 8.4 MB -&gt; 125.4 KB is dropping most locales &amp; Intl APIs.</text>
 </svg>

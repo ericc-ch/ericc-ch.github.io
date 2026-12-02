@@ -1,40 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="28 21 745 306" width="745" height="306" role="img" aria-labelledby="t d">
   <title id="t">Release binary size: codegen bloat cuts</title>
-  <desc id="d">Release binary size at commits c5883ac2, d9b58a9c, 8aad43f8 on an earlier dynamically-linked Linux build: ~10.73 MiB baseline, 10.61 MiB after WebIDL conversion funnels, 10.47 MiB after postcard IPC, 10.43 MiB after #[inline(never)] installer (-293 KiB total).</desc>
+  <desc id="d">Release binary size at commits c5883ac2, d9b58a9c, 8aad43f8 on an earlier dynamically-linked Linux build: ~11.25 MB baseline, 11.13 MB after WebIDL conversion funnels, 10.98 MB after postcard IPC, 10.94 MB after #[inline(never)] installer (-317 KB total).</desc>
 
   <text x="28" y="38" class="sans title">Release binary size: codegen bloat cuts</text>
 
-  <!-- Row 1: ~10.73 MiB (100% = 334 px) -->
+  <!-- Row 1: ~11.25 MB (100% = 334 px) -->
   <text x="28" y="80" class="sans label">Baseline (before codegen cuts)</text>
   <text x="28" y="96" class="mono sublabel">panic = "abort" profile</text>
   <rect x="286" y="74" width="334" height="20" class="track" />
   <rect x="286" y="74" width="334" height="20" class="bar-muted" />
-  <text x="772" y="80" text-anchor="end" class="mono val">~10.73 MiB</text>
+  <text x="772" y="80" text-anchor="end" class="mono val">~11.25 MB</text>
   <text x="772" y="96" text-anchor="end" class="mono delta">baseline</text>
 
-  <!-- Row 2: 10.61 MiB (330.3 px) -->
+  <!-- Row 2: 11.13 MB (330.3 px) -->
   <text x="28" y="138" class="sans label">+ WebIDL conversion funnels</text>
   <text x="28" y="154" class="mono sublabel">shared arg checks &amp; with_reactions</text>
   <rect x="286" y="132" width="334" height="20" class="track" />
   <rect x="286" y="132" width="330.3" height="20" class="bar-muted" />
-  <text x="772" y="138" text-anchor="end" class="mono val">10.61 MiB</text>
-  <text x="772" y="154" text-anchor="end" class="mono delta">-120 KiB</text>
+  <text x="772" y="138" text-anchor="end" class="mono val">11.13 MB</text>
+  <text x="772" y="154" text-anchor="end" class="mono delta">-123 KB</text>
 
-  <!-- Row 3: 10.47 MiB (325.9 px) -->
+  <!-- Row 3: 10.98 MB (325.9 px) -->
   <text x="28" y="196" class="sans label">+ postcard renderer IPC</text>
   <text x="28" y="212" class="mono sublabel">replaces derived serde_json IPC</text>
   <rect x="286" y="190" width="334" height="20" class="track" />
   <rect x="286" y="190" width="325.9" height="20" class="bar-muted" />
-  <text x="772" y="196" text-anchor="end" class="mono val">10.47 MiB</text>
-  <text x="772" y="212" text-anchor="end" class="mono delta">-126 KiB .text</text>
+  <text x="772" y="196" text-anchor="end" class="mono val">10.98 MB</text>
+  <text x="772" y="212" text-anchor="end" class="mono delta">-147 KB (-131 KB .text)</text>
 
-  <!-- Row 4: 10.43 MiB (324.7 px) -->
+  <!-- Row 4: 10.94 MB (324.7 px) -->
   <text x="28" y="254" class="sans label-bold">+ #[inline(never)] installer</text>
   <text x="28" y="270" class="mono sublabel">90 DOM interfaces -&gt; 1 funnel</text>
   <rect x="286" y="248" width="334" height="20" class="track" />
   <rect x="286" y="248" width="324.7" height="20" class="bar-ink" />
-  <text x="772" y="254" text-anchor="end" class="mono val">10.43 MiB</text>
-  <text x="772" y="270" text-anchor="end" class="mono delta">-293 KiB total (-2.7%)</text>
+  <text x="772" y="254" text-anchor="end" class="mono val">10.94 MB</text>
+  <text x="772" y="270" text-anchor="end" class="mono delta">-317 KB total (-2.8%)</text>
 
-  <text x="28" y="324" class="sans foot">Measured at commits c5883ac2, d9b58a9c, 8aad43f8 on an earlier dynamically-linked Linux build (before static musl + vendored OpenSSL).</text>
+  <text x="28" y="324" class="sans foot">Earlier dynamically-linked Linux build (before static musl + vendored OpenSSL). WebIDL cut measured at c5883ac2 and projected onto the nightly baseline.</text>
 </svg>

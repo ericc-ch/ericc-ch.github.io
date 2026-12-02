@@ -1,48 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="28 21 745 344" width="745" height="344" role="img" aria-labelledby="t d">
   <title id="t">Stripped Linux x86_64 binary size (measured)</title>
-  <desc id="d">Measured stripped Linux x86_64 release binaries: SpiderMonkey js 44.1 MiB (incl. ICU), JavaScriptCore libjavascriptcoregtk 37.5 MiB (excl. ICU), V8 d8 31.9 MiB (excl. icudtl.dat), tinybrowser v0.0.7 whole static browser 18.2 MiB, QuickJS-ng qjs 1.7 MiB.</desc>
+  <desc id="d">Measured stripped Linux x86_64 release binaries: SpiderMonkey js 46.2 MB (incl. ICU), JavaScriptCore libjavascriptcoregtk 39.3 MB (excl. ICU), V8 d8 33.5 MB (excl. icudtl.dat), tinybrowser v0.0.8 whole static browser 19.1 MB, QuickJS-ng qjs 1.7 MB.</desc>
 
   <text x="28" y="38" class="sans title">Stripped Linux x86_64 binary size (measured)</text>
 
-  <!-- Row 1: SpiderMonkey 44.05 MiB (100% = 364 px) -->
+  <!-- Row 1: SpiderMonkey 46.19 MB (100% = 364 px) -->
   <text x="28" y="78" class="sans label">SpiderMonkey (js)</text>
   <text x="28" y="94" class="mono sublabel">Mozilla nightly (incl. ICU)</text>
   <rect x="278" y="72" width="364" height="20" class="track" />
   <rect x="278" y="72" width="364" height="20" class="bar-muted" />
-  <text x="772" y="78" text-anchor="end" class="mono val">44.1 MiB</text>
+  <text x="772" y="78" text-anchor="end" class="mono val">46.2 MB</text>
   <text x="772" y="94" text-anchor="end" class="mono delta">26.5x</text>
 
-  <!-- Row 2: JavaScriptCore 37.48 MiB (309.7 px) -->
+  <!-- Row 2: JavaScriptCore 39.30 MB (309.7 px) -->
   <text x="28" y="134" class="sans label">JavaScriptCore</text>
   <text x="28" y="150" class="mono sublabel">libjavascriptcoregtk (excl. ICU)</text>
   <rect x="278" y="128" width="364" height="20" class="track" />
   <rect x="278" y="128" width="309.7" height="20" class="bar-muted" />
-  <text x="772" y="134" text-anchor="end" class="mono val">37.5 MiB</text>
+  <text x="772" y="134" text-anchor="end" class="mono val">39.3 MB</text>
   <text x="772" y="150" text-anchor="end" class="mono delta">22.6x</text>
 
-  <!-- Row 3: V8 31.92 MiB (263.8 px) -->
+  <!-- Row 3: V8 33.47 MB (263.8 px) -->
   <text x="28" y="190" class="sans label">V8 (d8 16.1.9)</text>
   <text x="28" y="206" class="mono sublabel">official release (excl. icudtl.dat)</text>
   <rect x="278" y="184" width="364" height="20" class="track" />
   <rect x="278" y="184" width="263.8" height="20" class="bar-muted" />
-  <text x="772" y="190" text-anchor="end" class="mono val">31.9 MiB</text>
+  <text x="772" y="190" text-anchor="end" class="mono val">33.5 MB</text>
   <text x="772" y="206" text-anchor="end" class="mono delta">19.2x</text>
 
-  <!-- Row 4: tinybrowser v0.0.7 18.21 MiB (150.5 px) -->
-  <text x="28" y="246" class="sans label">tinybrowser v0.0.7</text>
+  <!-- Row 4: tinybrowser v0.0.8 19.09 MB (150.5 px) -->
+  <text x="28" y="246" class="sans label">tinybrowser v0.0.8</text>
   <text x="28" y="262" class="mono sublabel">entire static musl browser</text>
   <rect x="278" y="240" width="364" height="20" class="track" />
   <rect x="278" y="240" width="150.5" height="20" class="bar-dashed" />
-  <text x="772" y="246" text-anchor="end" class="mono val">18.2 MiB</text>
+  <text x="772" y="246" text-anchor="end" class="mono val">19.1 MB</text>
   <text x="772" y="262" text-anchor="end" class="mono delta">whole browser</text>
 
-  <!-- Row 5: QuickJS-ng 1.66 MiB (13.7 px) -->
+  <!-- Row 5: QuickJS-ng 1.74 MB (13.7 px) -->
   <text x="28" y="302" class="sans label">QuickJS-ng (qjs 0.18)</text>
   <text x="28" y="318" class="mono sublabel">official release binary</text>
   <rect x="278" y="296" width="364" height="20" class="track" />
   <rect x="278" y="296" width="13.7" height="20" class="bar-ink" />
-  <text x="772" y="302" text-anchor="end" class="mono val">1.7 MiB</text>
+  <text x="772" y="302" text-anchor="end" class="mono val">1.7 MB</text>
   <text x="772" y="318" text-anchor="end" class="mono delta">1x</text>
 
-  <text x="28" y="362" class="sans foot">All binaries measured with strip --strip-all on official Linux x86_64 builds (Dec 2026). V8 + icudtl.dat is 42.1 MiB; JSC + ICU 78.2 is 74.9 MiB.</text>
+  <text x="28" y="362" class="sans foot">All binaries measured with strip --strip-all on official Linux x86_64 builds (Dec 2026). V8 + icudtl.dat is 44.2 MB; JSC + ICU 78.2 is 78.5 MB.</text>
 </svg>

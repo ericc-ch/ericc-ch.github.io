@@ -64,8 +64,7 @@ And it didn't work at all
 I tried having OpenCode explain the Obscura codebase and my brain can't handle it
 Smarter AI didn't really make my slow brain learn faster
 
-[image](./tinybrowser_architecture.svg)
-[some graphic or whatever showing current architecture and codebase design of tinybrowser]
+![Architecture of tinybrowser: a browser process driving a sandboxed renderer over Postcard IPC](./tinybrowser_architecture.svg)
 
 Like I don't know why the crates are laid out like this, I don't know how the verification loop is set up, I don't know the architecture, etc
 Which sounds like I can just ask my agent these questions, and I did. But my brain wasn't brain-ing for some reason
@@ -74,7 +73,7 @@ So I say fuck it let's just learn how to drive agents in a codebase, from scratc
 
 Fortunately people have already made other better browsers. And browsers are one of the most used pieces of software on planet Earth, probably (I don't have any numbers). You know what that means? Browsers have a shitload of tests! And you know what's the most important stuff for agentic development™? Verification loop! In other words, tests!!!
 
-[this should be WPT FYI image]
+![The web-platform-tests dashboard, showing pass counts for Chrome, Edge, Firefox and Safari](./wpt_fyi.png)
 FYI you can see tinybrowser WPT results on the tinybrowser website
 
 There's this thing called WPT (Web Platform Tests), literally a complete browser engine test suite.
@@ -96,7 +95,7 @@ It's QuickJS!
 
 Basically using QuickJS alone instead of V8/JSC reduces the size by [idk how much]
 
-[graphic showing compiled V8 / JSC / QuickJS]
+![Stripped Linux x86_64 binary sizes: SpiderMonkey 44.1 MiB, JavaScriptCore 37.5 MiB, V8 31.9 MiB, the whole tinybrowser at 18.2 MiB, QuickJS 1.7 MiB](./js_engine_size.svg)
 
 ### ICU
 
@@ -175,7 +174,7 @@ As for Korean, it's just for the vibes
 Why did I skip Russian? I was blind and wasn't looking at the list properly and I just caught it when writing this blog post so yeah
 (And Korean is in the list instead of Russian I'm crying)
 
-[final comparison, ICU4C vs ICU4X w select features and language]
+![ICU locale data size on disk: full ICU4C at 31.6 MiB, Chromium's ICU4C web subset at 10.2 MiB, full ICU4X at 8.0 MiB, and tinybrowser's 7 locales and 2 Intl APIs at 122.5 KiB](./icu_data_size.svg)
 
 ### Unwind Tables
 
@@ -443,7 +442,7 @@ fn deserialize_command_postcard(bytes: &[u8]) -> Result<Command> {
 
 And all that codegen stuff boils down to:
 
-[some graphic before after those fixes]
+![Release binary size at each codegen cut: ~10.73 MiB baseline down to 10.43 MiB after the WebIDL, postcard and inline(never) fixes](./codegen_bloat.svg)
 
 ### And Other Small Stuff
 

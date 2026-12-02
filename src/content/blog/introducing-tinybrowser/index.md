@@ -77,23 +77,18 @@ So I say, fuck it, let's just learn how to drive agents in a codebase, from scra
 
 Fortunately, people have already made other better browsers. And browsers are one of the most used pieces of software on planet Earth, probably (I don't have any numbers). You know what that means? Browsers have a shitload of tests! And you know what's the most important stuff for agentic development™? Verification loop! In other words, tests!!!
 
+There's this thing called WPT (Web Platform Tests), literally a complete browser engine test suite.
+
 ![The web-platform-tests dashboard, showing pass counts for Chrome, Edge, Firefox and Safari](./wpt_fyi.png)
 FYI, you can see [tinybrowser WPT results](https://tinybrowser.ericc.ch/wpt/) on the tinybrowser website.
 
-There's this thing called WPT (Web Platform Tests), literally a complete browser engine test suite.
-
-- WPT tests the whole browser engine
-- Test262, tests JS engine conformance
-
-That's it actually.
-
-But also other protocols that I want to implement also have test suites. CDP, WebDriver, Playwright. They all have test suites. Theoretically, if you give the agent the test suites, it can just hill-climb all the way there.
+Plus the other protocols that I want to implement also have test suites. CDP, WebDriver, Playwright. They all have test suites. Theoretically, if you give the agent the test suites, it can just hill climb all the way until 100% conformance.
 
 ## But How Can It Be So Tiny?
 
 You wanna see some engineering tricks?
 Unfortunately there aren't that many tricks here.
-Because most of the tricks are done by none other than https://bellard.org/.
+Because most of the tricks are done by none other than [Fabrice Bellard](https://bellard.org/).
 
 It's QuickJS!
 

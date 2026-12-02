@@ -11,7 +11,7 @@ I built tinybrowser. It's a pretty tiny browser. As of this writing, it's around
 <details>
 <summary>Credits (tinybrowser wouldn't exist without them)</summary>
 
-Firefox, Chromium, WebKit: All mature, open-source browser engines. I heavily referenced so much code, so many architectural decisions, even used them as the WPT pass goal. To some extent maybe you can even say this is sort of a slopfork.
+Firefox, Chromium, WebKit: All mature, open source browser engines. I heavily referenced so much code, so many architectural decisions, even used them as the WPT pass goal. To some extent maybe you can even say this is sort of a slopfork.
 
 Servo, Blitz, QuickJS: The major components that I use to build tinybrowser. What I did is more or less just gluing them together.
 
@@ -22,7 +22,7 @@ And so many other dependencies, references, and resources that I'll try to list 
 Also shoutout to:
 
 - My girlfriend who's keeping me sane during these crazy times
-- https://x.com/nickwm for blessing me with Cursor credits earlier this year in Cursor Cafe Jakarta
+- [Nick Miller](https://x.com/nickwm) for blessing me with Cursor credits earlier this year in Cursor Cafe Jakarta
 - Anomaly team for rebase.tv, they basically gave me free OpenCode Go for months
 
 </details>
@@ -33,9 +33,11 @@ So many things caused this to happen.
 
 First, I always feel like I'm behind. I look at systems engineers. These guys know how to utilize low-level languages perfectly. They're awesome. I always feel like I'm stuck as a web dev. Even as a web dev, I was never that good. For example, what I would consider good are: the core React team, someone at Cloudflare/Vercel, etc.
 
-That made me want to learn Rust for so long, yet I always fail. The way I learn stuff usually is, I need a concrete and actually useful project to build. Like I said, I'm a web dev. With the web platform, it feels like it can just accomplish 99% of my project ideas. For example, I tried making a set of desktop widgets once with Bun + OpenTUI, which worked. I guess my mistake here is I didn't really push myself enough. I was satisfied with it just working and never looked back. I wasn't determined enough to get every single drop of performance, to have better D-Bus bindings, to have solid integration with my DE.
+That made me want to learn Rust for so long, yet I always fail. The way I learn stuff usually by building a concrete and actually useful project for my own use case. As I said before, I'm a web dev. And to me it feels like I can just accomplish 99% of my project ideas using just the web platform.
 
-Then Theo gave a [talk at AI Engineer](https://youtu.be/xUnRQ9vLXxo).
+For example, I tried making a set of desktop widgets once with Bun + OpenTUI, which worked! But the thing here was I didn't really push myself enough. I was satisfied with it just working and never looked back. I wasn't determined enough to get every single drop of performance, to have better D-Bus bindings, to have better integration with my DE, etc.
+
+Then Theo gave a [talk at AI Engineer](https://youtu.be/xUnRQ9vLXxo):
 
 > You're not going to see the benefits going forward if you're not pushing the model further. You're not pushing yourself further with what you're building.
 
@@ -51,15 +53,18 @@ And then Kitesurf was announced. I discovered Obscura and then etc etc then of c
 
 ## How I made it
 
-First, let me make myself clear again: I completely suck ass at Rust, let alone browser engineering.
+Let me make myself clear again: I completely suck ass at Rust, let alone browser engineering.
 
-In my head, what I was gonna do was just:
+But I had a completely flawless plan:
 
 - Fork Obscura
 - Understand how it works
 - Tell OpenCode to make it faster and smaller and make it run on my phone
+- ???
+- Profit
 
 And it didn't work at all.
+
 I tried having OpenCode explain the Obscura codebase and my brain can't handle it.
 Smarter AI didn't really make my slow brain learn faster.
 

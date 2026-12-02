@@ -138,10 +138,10 @@ ICU4X has a tool that inspects your built binary and only includes features you'
 
 ![A cheering man with a "TECNOLOGIA" caption](./ptkfans-technologia.webp)
 
-For languages, we can take a look at
+As for which languages to pick, we can take a look at:
 
-https://w3techs.com/technologies/overview/content_language
-https://commoncrawl.github.io/cc-crawl-statistics/plots/languages
+- [W3Techs content language statistics](https://w3techs.com/technologies/overview/content_language)
+- [Common Crawl language statistics](https://commoncrawl.github.io/cc-crawl-statistics/plots/languages)
 
 Looking at both lists, I came up with the top 5+2.
 

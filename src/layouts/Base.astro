@@ -11,6 +11,8 @@ interface Props {
   title?: string
   description?: string
   noindex?: boolean
+  /** Omit the canonical link. For pages that must not be indexed and have no stable URL. */
+  noCanonical?: boolean
   ogImage?: string
   /** Append " - Site name". For pages whose own title says nothing about the site. */
   titleSuffix?: boolean
@@ -21,6 +23,7 @@ const {
   title,
   description = SITE.DESCRIPTION,
   noindex = false,
+  noCanonical = false,
   ogImage = "/og/home.png",
   titleSuffix = false,
   article,
@@ -48,7 +51,7 @@ const schema = structuredData({
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={SITE.NAME} />
-    <link rel="canonical" href={canonical} />
+    {!noCanonical && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -80,6 +83,8 @@ const schema = structuredData({
       <meta property="article:tag" content={tag} />
     ))}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={SITE.TWITTER} />
+    <meta name="twitter:creator" content={SITE.TWITTER} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />

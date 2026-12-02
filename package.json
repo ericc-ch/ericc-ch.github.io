@@ -48,6 +48,7 @@
     "oxlint": "^1.89.0",
     "playwright": "^1.64.1",
     "satori": "^0.63.2",
+    "shiki": "4.5.0",
     "typescript": "7.1.0-beta"
   },
   "overrides": {

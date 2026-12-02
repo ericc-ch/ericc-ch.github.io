@@ -4,6 +4,7 @@ export const SITE: Site = {
   NAME: "Erick Christian",
   DESCRIPTION: "Software engineer working on whatever funny thing I'm thinking about that day.",
   EMAIL: "erickchristian48@gmail.com",
+  TWITTER: "@ericc_ch",
 }
 
 export const SOCIALS: Socials = [
